@@ -8,8 +8,8 @@
 //
 //   richText([
 //     { heading: 'Where' },
-//     { paragraph: 'Workshop B, Student Centre.' },
-//     { list: ['Tools', 'A tutor'] },
+//     { paragraph: 'Kortrijksesteenweg 100, 9000 Gent.' },
+//     { list: ['Yoga', 'Spinning'] },
 //     { paragraph: ['Read ', { text: 'the licence', url: 'https://creativecommons.org/licenses/by-sa/4.0/' }, '.'] },
 //   ])
 //
