@@ -12,6 +12,10 @@ import { Pages } from './collections/Pages'
 import { Clinics } from './collections/Clinics'
 import { TimeSlots } from './collections/TimeSlots'
 import { Bookings } from './collections/Bookings'
+import { Trainers } from './collections/Trainers'
+import { Treatments } from './collections/Treatments'
+import { Facilities } from './collections/Facilities'
+import { Memberships } from './collections/Memberships'
 import { Throttle } from './collections/Throttle'
 import { Members } from './collections/Members'
 import { SiteFacts } from './globals/SiteFacts'
@@ -49,7 +53,7 @@ const config = buildConfig({
     },
   },
   // Members: the optional members' area, off unless MEMBERS_AREA=on (src/lib/membersArea.ts).
-  collections: [Users, Media, Pages, Clinics, TimeSlots, Bookings, Throttle, Members],
+  collections: [Users, Media, Pages, Clinics, TimeSlots, Bookings, Trainers, Treatments, Facilities, Memberships, Throttle, Members],
   globals: [SiteFacts],
   plugins: [vercelBlobStorage({
     enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),

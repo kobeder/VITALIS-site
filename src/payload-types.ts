@@ -74,6 +74,10 @@ export interface Config {
     clinics: Clinic;
     timeSlots: TimeSlot;
     bookings: Booking;
+    trainers: Trainer;
+    treatments: Treatment;
+    facilities: Facility;
+    memberships: Membership;
     throttle: Throttle;
     members: Member;
     'payload-kv': PayloadKv;
@@ -88,6 +92,15 @@ export interface Config {
     timeSlots: {
       bookings: 'bookings';
     };
+    trainers: {
+      activities: 'clinics';
+    };
+    facilities: {
+      activities: 'clinics';
+    };
+    memberships: {
+      activities: 'clinics';
+    };
   };
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
@@ -96,6 +109,10 @@ export interface Config {
     clinics: ClinicsSelect<false> | ClinicsSelect<true>;
     timeSlots: TimeSlotsSelect<false> | TimeSlotsSelect<true>;
     bookings: BookingsSelect<false> | BookingsSelect<true>;
+    trainers: TrainersSelect<false> | TrainersSelect<true>;
+    treatments: TreatmentsSelect<false> | TreatmentsSelect<true>;
+    facilities: FacilitiesSelect<false> | FacilitiesSelect<true>;
+    memberships: MembershipsSelect<false> | MembershipsSelect<true>;
     throttle: ThrottleSelect<false> | ThrottleSelect<true>;
     members: MembersSelect<false> | MembersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -264,8 +281,101 @@ export interface Clinic {
    * If your course gave you a personal code for warm-up 4, put it in this summary.
    */
   summary: string;
+  /**
+   * Used by the Relaxation filter on the Group classes page (R5).
+   */
+  category?: ('relaxation' | 'cardio' | 'strength' | 'dance') | null;
+  /**
+   * Class duration in minutes, for example 60.
+   */
+  durationMinutes?: number | null;
+  intensity?: ('low' | 'medium' | 'high') | null;
+  /**
+   * Who this class is meant for, for example Beginners and all levels.
+   */
+  audience?: string | null;
+  /**
+   * Single-class drop-in price in EUR.
+   */
+  priceDropIn?: number | null;
+  photo?: (number | null) | Media;
+  trainers?: (number | Trainer)[] | null;
+  facility?: (number | null) | Facility;
+  memberships?: (number | Membership)[] | null;
   timeSlots?: {
     docs?: (number | TimeSlot)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "trainers".
+ */
+export interface Trainer {
+  id: number;
+  name: string;
+  /**
+   * The last part of the web address, for example morning-yoga. Use lowercase letters, digits and hyphens.
+   */
+  slug: string;
+  /**
+   * For example: Yoga, Pilates, Mindfulness.
+   */
+  specialties: string;
+  bio: string;
+  photo?: (number | null) | Media;
+  activities?: {
+    docs?: (number | Clinic)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "facilities".
+ */
+export interface Facility {
+  id: number;
+  name: string;
+  /**
+   * The last part of the web address, for example morning-yoga. Use lowercase letters, digits and hyphens.
+   */
+  slug: string;
+  area: 'fitness' | 'wellness' | 'studio';
+  description: string;
+  photo?: (number | null) | Media;
+  activities?: {
+    docs?: (number | Clinic)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "memberships".
+ */
+export interface Membership {
+  id: number;
+  name: string;
+  /**
+   * The last part of the web address, for example morning-yoga. Use lowercase letters, digits and hyphens.
+   */
+  slug: string;
+  /**
+   * Monthly price in EUR.
+   */
+  monthlyPrice: number;
+  includesGroupClasses?: boolean | null;
+  summary: string;
+  activities?: {
+    docs?: (number | Clinic)[];
     hasNextPage?: boolean;
     totalDocs?: number;
   };
@@ -348,6 +458,28 @@ export interface Member {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "treatments".
+ */
+export interface Treatment {
+  id: number;
+  name: string;
+  /**
+   * The last part of the web address, for example morning-yoga. Use lowercase letters, digits and hyphens.
+   */
+  slug: string;
+  category: 'massage' | 'facial' | 'body' | 'ritual';
+  /**
+   * Duration in minutes, for example 60.
+   */
+  durationMinutes: number;
+  price: number;
+  description: string;
+  photo?: (number | null) | Media;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "throttle".
  */
 export interface Throttle {
@@ -403,6 +535,22 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'bookings';
         value: number | Booking;
+      } | null)
+    | ({
+        relationTo: 'trainers';
+        value: number | Trainer;
+      } | null)
+    | ({
+        relationTo: 'treatments';
+        value: number | Treatment;
+      } | null)
+    | ({
+        relationTo: 'facilities';
+        value: number | Facility;
+      } | null)
+    | ({
+        relationTo: 'memberships';
+        value: number | Membership;
       } | null)
     | ({
         relationTo: 'throttle';
@@ -531,6 +679,15 @@ export interface ClinicsSelect<T extends boolean = true> {
   startTime?: T;
   endTime?: T;
   summary?: T;
+  category?: T;
+  durationMinutes?: T;
+  intensity?: T;
+  audience?: T;
+  priceDropIn?: T;
+  photo?: T;
+  trainers?: T;
+  facility?: T;
+  memberships?: T;
   timeSlots?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -559,6 +716,63 @@ export interface BookingsSelect<T extends boolean = true> {
   note?: T;
   member?: T;
   requestId?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "trainers_select".
+ */
+export interface TrainersSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  specialties?: T;
+  bio?: T;
+  photo?: T;
+  activities?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "treatments_select".
+ */
+export interface TreatmentsSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  category?: T;
+  durationMinutes?: T;
+  price?: T;
+  description?: T;
+  photo?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "facilities_select".
+ */
+export interface FacilitiesSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  area?: T;
+  description?: T;
+  photo?: T;
+  activities?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "memberships_select".
+ */
+export interface MembershipsSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  monthlyPrice?: T;
+  includesGroupClasses?: T;
+  summary?: T;
+  activities?: T;
   updatedAt?: T;
   createdAt?: T;
 }
