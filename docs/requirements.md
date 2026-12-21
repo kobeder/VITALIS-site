@@ -1,48 +1,18 @@
-# Requirements
+Requirements
+Written by: Jaro
 
-What the site must do, written so that someone else can check it. Each requirement expresses a need of
-your users, and has a check that passes or fails on the live site. Add a row per requirement.
-
-**How to fill in this file**
-
-- Write your own text in the lines and tables under each grey box.
-- Replace every TODO, and the hint after it, with your own text. A section that still holds a TODO
-  counts as not filled in.
-- Delete a line or a table row that you do not use.
-- The grey boxes are guidance. The course's checks do not read them, so you may keep them or delete
-  them. In the editor, a box is every line from the one that starts with `<table` to the line
-  `</td></tr></table>`: to delete a box, delete all of those lines.
-
-In a team, write under the title who wrote this document, by first name or GitHub username.
-
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write one row per requirement. Cover both of your user tasks first, then accessibility,
-privacy and speed. The five columns:
-- **Id:** R1, R2 and so on. A number is never used again.
-- **Requirement:** who can do what, under which condition. It names no product.
-- **Serves:** the task or the need behind it, in the words of the user or the organisation, with
-  the evidence it rests on, or how you will collect it.
-- **Check:** the page, the action and the exact result on the live site, so that another person can
-  run the check without asking you.
-- **Result:** "passed" with the date you checked it on the live site, or "not yet" with what is
-  missing, for example "not yet: not built".
-
-A requirement says what the site must do. Ask of each line: can the same outcome be reached in a
-different way? "A user can see which events are full" is a requirement, because a "Full" label and
-"0 seats left" both reach it. "A red Full label on the button" is one way of building it.
-
-**Example of one row:** R1. Requirement: a user can reserve one seat at an event that still has
-seats, with a name and an e-mail address, and sees a confirmation that says the reservation is
-saved. Serves: reserving a seat; the events coordinator needs to know before each event how many
-people are coming. Check: on `/events`, open "Meet the author" and reserve a seat with made-up
-details: the confirmation says the reservation is saved, and the reservation is listed in `/admin`.
-Result: not yet: the reservation is listed in `/admin`, but the confirmation does not say that it
-is saved.
-
-</td></tr></table>
-
-| Id | Requirement | Serves | Check | Result |
-| --- | --- | --- | --- | --- |
-| R1 | TODO: who can do what, under which condition | TODO: the task or the need behind it | TODO: on the live site, what someone does, and what they must see | TODO: "passed" with the date you checked, or "not yet" with what is missing |
-| R2 | TODO: | TODO: | TODO: | TODO: |
+Id	Requirement	Serves	Check	Result
+R1	A visitor can book one place in a group class on a chosen day and time, with a name and an e-mail address, without an account, and then sees a confirmation that the booking is saved, with the class, the day and the time.	Task 1, booking a class. A visitor: "I want to be sure I have a place before I go." The staff need to know before each class how many people are coming. Evidence: to collect, by asking five people who go to a gym or a yoga studio (Jaro, before hand-in 1).	On the Group Classes page, open a yoga class, choose a day and time with places left, fill in a made-up name and e-mail address and confirm. The confirmation shows the class, the day and the time and says the booking is saved. The booking is listed in /admin, under Bookings.	not yet: not built
+R2	A class with no places left cannot be booked, and the page shows how many places are left in each class.	Task 1; the staff need no more people in a class than the room holds. Evidence: to collect, in the same five conversations (have they ever arrived at a full class?).	On the Group Classes page, book every place of one class, then try one more booking for it. The booking is refused with a clear message, no booking is saved, and the class shows that no places are left.	not yet: not built
+R3	When a required field is empty or the e-mail address is not valid, the booking is not saved and the form says which field to correct, keeping what the visitor already typed.	Task 1; a visitor must be able to finish the booking alone. Evidence: to collect in the first usability test (D6).	On the booking form, leave the name empty and type "lien@" as the e-mail address, then confirm. No booking is saved, a message next to each wrong field says what to correct, and the other fields still hold what was typed.	not yet: not built
+R4	The staff can see all bookings of one class, with the name of each person who booked.	Task 1; the front desk: "We want to know how many mats or bikes to set out." Evidence: to collect, by asking a trainer or front-desk employee of a gym.	Make two test bookings for one class, then open /admin, Bookings, and filter or open that class. Both bookings are listed with their names.	not yet: not built
+R5	A visitor can show only the group classes that help to relax, and go back to all classes.	Task 2, finding a calm class. Marc: "After work I want something calm, not a hard workout." Evidence: to collect, in the five conversations (which classes do they find relaxing?).	On the Group Classes page, choose the filter "Relaxation". Only the classes marked as relaxing are shown (for example yoga and pilates, not HIIT). Remove the filter: all classes are shown again.	not yet: not built
+R6	For every group class, a visitor can see what it is, how long it takes, how intense it is and which trainers teach it.	Task 2; a visitor decides whether a class suits them before booking. Evidence: to collect, in the five conversations.	On the Group Classes page, open any class. Its page shows a short description, the duration in minutes, the intensity and the name of at least one trainer.	not yet: not built
+R7	From a trainer, a visitor can see every class that trainer teaches, and from a class, every trainer who teaches it.	Task 2; visitors often choose a class because of the trainer. Evidence: to collect, in the five conversations.	On the Trainers page, open one trainer: their classes are listed. Open one of those classes: the same trainer is listed there, with a link back to the trainer.	not yet: not built
+R8	A visitor can find where VITALIS is, with its address and its place on a map.	Visitors need to know where to go before their first class. Evidence: to collect, in the five conversations.	On the Contact page, the address of VITALIS is shown as text, and a map shows its location.	not yet: not built
+R9	VITALIS can see which pages and classes are visited most.	VITALIS wants to know which classes are most popular, to plan more of them. Evidence: to collect, by asking a gym manager or trainer what they want to measure.	Visit three class pages on the live site, then open the site's analytics in the owner's account: the visits to those pages are counted.	not yet: not built
+R10	A visitor can complete a booking and use the relaxation filter with the keyboard alone, always seeing which link, field or button is selected, and every form field has a visible label.	Tasks 1 and 2; visitors who do not use a mouse.	On the Group Classes page, use only Tab, Shift+Tab, Enter and Space to apply the relaxation filter, open a class and book it. The selected element is always visible, and every form field shows its label, also after typing in it.	not yet: not built
+R11	Both tasks can be completed on a phone, without zooming or scrolling sideways.	Tasks 1 and 2; many visitors book on their phone. Evidence: to collect, in the five conversations (on which device do they book?).	Open the live site at a width of 360 pixels. Apply the relaxation filter and book a class: no text is cut off, nothing needs sideways scrolling, and every button can be tapped.	not yet: not built
+R12	Text and buttons have enough contrast to be read easily.	All visitors, also with poor eyesight or on a phone in sunlight.	Check the colours of the text, the buttons and the links on the Home, Group Classes and booking pages with a contrast checker: normal text reaches at least 4.5:1, large text and buttons at least 3:1.	not yet: not built
+R13	The booking form asks only for what the booking needs, and the site says what is done with that data.	Visitors' privacy; the project allows test data only.	Open the booking form: it asks only for a name and an e-mail address. Open the Privacy page: it says which data a booking stores and why.	not yet: not built
+R14	The pages load quickly, also on a phone.	Visitors who look up a class on the way.	Run a performance test of the Home and Group Classes pages in phone mode (for example Lighthouse in Chrome): the performance score is at least 90 on both.	not yet: not built
