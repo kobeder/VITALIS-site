@@ -1,135 +1,41 @@
-# Project brief
+Project brief
+Written by: Jaro
 
-The short description of your site: who it is for and what it does. Its reader has never seen your
-site, so write what a stranger needs to understand it. Keep the brief
-to one page; the details belong in `docs/requirements.md`.
+What the site is for
+The promise: VITALIS helps people who want to train and unwind to book a place in a group class that suits them, so that VITALIS knows before each class how many people are coming.
+Who runs it: VITALIS Fitness & Wellness, a club with a small team of trainers and front-desk staff.
+What it offers: Fitness (strength, cardio and free weights), group classes (yoga, pilates, spinning, zumba, HIIT and body pump), wellness facilities (saunas, steam bath, jacuzzi, pool and a relaxation room), wellness treatments (massages and facial and body treatments) and memberships (Basic, Premium and All-in). Slogan: "Train. Recover. Recharge."
+Real or made up: Made up. VITALIS is a fictional club, created for this course.
+Its users
+Kind of user	What they come to do	What they have when it is done
+A member or a visitor who wants to take part in a group class, for example Lien, a student who wants a yoga class after her exams	Books a place in a group class on a chosen day and time	A saved booking for a class that still had a place, and a confirmation she can trust
+A visitor who wants to relax rather than work hard, for example Marc, an office worker with a stiff back	Looks for the group classes that help him relax	Knows which classes are calm, when they take place and who teaches them
+The front-desk staff of VITALIS	Open the bookings of a class	Know how many people are coming, so that they can prepare the room and the mats or bikes
+Comparable site (its address)	Date we looked	One thing we learned from it
+Basic-Fit group classes, https://www.basic-fit.com/nl-be/groepslessen	21 December 2026	It sorts its classes into a few clear categories, such as "Body & Mind", "Cardio" and "Dance", so a visitor finds a calm class without reading every description. Our relaxation filter follows that idea.
+Thermae Grimbergen, https://www.thermae.com/nl	21 December 2026	It groups its treatments by purpose ("Massage", "Beauty & Health", "Body & Soul") and puts the duration in the name of each treatment, such as "Body Relax Massage (25')". We show the duration of every class next to its name.
+What we do not know yet	How and when we will find out
+Which classes people see as "relaxing": only yoga and pilates, or also a slow spinning class	Jaro asks five people who go to a gym or a yoga studio, before hand-in 1
+Whether people book a class on the day itself or several days ahead	The same five short conversations, before hand-in 1
+Whether a visitor understands the booking form without help	The first usability test (D6), before hand-in 2
+The two tasks, ranked
+Task 1 (the primary task): Book a place in a group class on a chosen day and time
+Type: transactional
+Outcome: The booking is saved for a class that still had a place, and the user sees an honest confirmation with the class, the day and the time.
+When it fails: The user does not know whether they have a place and may come for nothing, and VITALIS does not know how many people are coming to each class.
+Task 2: Find the group classes that help you relax
+Type: informational
+Outcome: The user sees only the relaxing classes, and knows for each one what it is, how long it takes, how intense it is and which trainer teaches it.
+When it fails: The user has to read every class to find a calm one, but can still ask at the front desk.
+Why task 1 must work first: Booking is the only way VITALIS learns how many people come to each class, and a class with too many people cannot go on. A visitor who cannot find a calm class can still read the class list or ask at the desk, but nobody can replace a booking that was not saved.
 
-**How to fill in this file**
-
-- Write your own text in the lines and tables under each grey box.
-- Replace every TODO, and the hint after it, with your own text. A section that still holds a TODO
-  counts as not filled in.
-- Delete a line or a table row that you do not use.
-- The grey boxes are guidance. The course's checks do not read them, so you may keep them or delete
-  them. In the editor, a box is every line from the one that starts with `<table` to the line
-  `</td></tr></table>`: to delete a box, delete all of those lines.
-
-In a team, write under the title who wrote this document, by first name or GitHub username.
-
-## What the site is for
-
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write the promise the site makes as one sentence, in the form given below. The
-sentence names no feature and no product. Then describe the organisation or topic the site is about.
-Choose a real organisation only if it knows about the project and agrees.
-
-**Example:** Millbrook Library's events help people in the city to reserve a seat at a free event,
-so that the library knows before each event how many people are coming. Millbrook Library is a
-made-up city library. It runs author talks, a reading group and story hours for children.
-
-</td></tr></table>
-
-- **The promise:** TODO: [Your service] helps [who] to [do what], so that [what the organisation gets].
-- **Who runs it:** TODO:
-- **What it offers:** TODO:
-- **Real or made up:** TODO:
-
-## Its users
-
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write one row per kind of user. Two or three kinds are enough.
-
-A team fills in the two other tables too: two comparable sites that serve similar users, and the
-questions the team cannot answer yet. Working alone, you may delete those two tables.
-
-**Example:** A parent looks for a story hour and reserves two seats, so that the family knows it has
-a place. The events coordinator opens the reservations of an event, so that she knows how many chairs
-to set out. Not known yet: how many people come without a reservation. We will ask the coordinator to
-count them at two events.
-
-</td></tr></table>
-
-| Kind of user | What they come to do | What they have when it is done |
-| --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
-
-| Comparable site (its address) | Date we looked | One thing we learned from it |
-| --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
-
-| What we do not know yet | How and when we will find out |
-| --- | --- |
-| TODO: | TODO: |
-
-## The two tasks, ranked
-
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Task 1 is the primary task: the task that must work before anything else. Write each
-task as an action, with its type. The four types:
-- **Informational:** the user finds and understands something.
-- **Transactional:** the user sends something that the site saves, such as a reservation.
-- **Application:** the user does ongoing work on information that changes.
-- **Platform:** users create content and interact with each other.
-
-Your two tasks have different types, and at least one is transactional. For each task, say what users
-lose when it fails. Then say in two or three sentences why task 1 must work first.
-
-**Example:** 1. Reserve a seat at an event (transactional). Outcome: the reservation is saved for an
-event that still had a seat, and the user sees an honest confirmation. When it fails, the library
-does not know how many people are coming. 2. Find the events of this month that suit you
-(informational). Outcome: the user knows the date, the place and the age group of each event. When it
-fails, a user can still ask at the library's desk. Reserving must work first, because nothing else
-tells the library how many people are coming.
-
-</td></tr></table>
-
-1. **Task 1 (the primary task):** TODO: the task, as an action
-   - **Type:** TODO: informational, transactional, application or platform
-   - **Outcome:** TODO: what the user has when it is done
-   - **When it fails:** TODO: what users lose
-2. **Task 2:** TODO: the task, as an action
-   - **Type:** TODO: informational, transactional, application or platform
-   - **Outcome:** TODO: what the user has when it is done
-   - **When it fails:** TODO: what users lose
-
-**Why task 1 must work first:** TODO: two or three sentences
-
-## Constraints
-
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** A constraint must hold whatever is built. The first three lines below are the
-project's own limits: keep them. In the last line, add what the organisation can and cannot do, in
-people, time and budget. If you have nothing to add, write "None".
-
-**Example:** Millbrook Library has one events coordinator and no budget for paid software this year.
-
-</td></tr></table>
-
-- Test data only: made-up names, e-mail addresses and bookings, never real personal data.
-- No payments.
-- Free plans only.
-- TODO: add any other constraint your project has, or write "None".
-
-## Not in this version
-
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** List what you decided to leave out, so that nobody mistakes it for something
-forgotten. Give each item its reason, and the condition under which you would look at it again. Two
-or three rows are usual.
-
-**Example:** No waiting list for full events: we found no need for one yet. We look at it again if
-events are full more than a week before they take place.
-
-</td></tr></table>
-
-| Left out | Why | We look at it again when |
-| --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+Constraints
+Test data only: made-up names, e-mail addresses and bookings, never real personal data.
+No payments.
+Free plans only.
+The site has at most nine pages. Only group classes can be booked online. VITALIS has a small team and no budget for paid software.
+Not in this version
+Left out	Why	We look at it again when
+Booking a treatment (massage, facial) or a personal training online	A treatment needs a therapist's agenda and a room, which makes the booking much larger; one bookable kind of activity shows the task well	Group class booking works and is tested, and visitors ask to book treatments online
+Buying a membership or paying online	The project allows no payments	The site is used after the course and VITALIS wants to take payments online
+Member accounts and log-in	A booking needs only a name and an e-mail address, and we found no need for accounts yet	Users ask to see or cancel their earlier bookings
