@@ -1,4 +1,4 @@
-// The repair clinic's list page, where the menu's "Repair clinic" link goes. It lists every clinic
+// The group classes' list page, where the menu's "Group classes" link goes. It lists every clinic
 // with a link to its own page. Until an editor adds a clinic in /admin, it says so honestly and
 // explains what the clinic will be, instead of showing an empty page.
 import type { Metadata } from 'next'
@@ -17,8 +17,8 @@ export const dynamic = 'force-dynamic'
 const CLINIC_IMAGE = 'clinic-tools'
 
 export const metadata: Metadata = {
-  title: 'Repair clinic',
-  description: 'Book a time slot at the Campus Cycle repair clinic and bring your bicycle for a check or a repair.',
+  title: 'Group classes',
+  description: 'Book a time slot for a group class at VITALIS, from yoga to spinning.',
 }
 
 export default async function ClinicsPage() {
@@ -30,14 +30,14 @@ export default async function ClinicsPage() {
   return (
     <div className="pb-6">
       <PageTitle
-        title="Repair clinic"
-        intro="Bring your bicycle to the clinic for a check or a repair. Book a time slot first, so we are ready for you."
+        title="Group classes"
+        intro="Train together, from yoga to spinning. Book a time slot first, so we are ready for you."
         image={imageFrom(picture)}
       />
       {clinics.length === 0 ? (
         <Notice tone="warning" label="Not open yet" className="max-w-3xl">
-          <p className="font-heading text-xl font-extrabold">The repair clinic opens soon</p>
-          <p>When it opens, you can book a time slot on this page and bring your bicycle for a check or a repair.</p>
+          <p className="font-heading text-xl font-extrabold">The group classes open soon</p>
+          <p>When they open, you can book a time slot on this page for the class you want to join.</p>
         </Notice>
       ) : (
         <ul className="grid max-w-3xl gap-block">
