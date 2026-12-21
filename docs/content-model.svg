@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 700" width="1180" height="700" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1B2A4A" flood-opacity="0.10"/>
+    </filter>
+    <marker id="arrowNavy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B2A4A"/>
+    </marker>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B68B2E"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1180" height="700" fill="#F6F2EB"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="1180" height="78" fill="#1B2A4A"/>
+  <text x="42" y="38" fill="#FFFFFF" font-size="24" font-weight="700" letter-spacing="0.5">VITALIS — Content Model</text>
+  <text x="42" y="61" fill="#E3D7C3" font-size="13">Fitness, Wellness &amp; Recovery  ·  6 topic collections + timeSlots (schedule)  ·  Many-to-many: Trainers ↔ Activities</text>
+
+  <!-- Legend -->
+  <g transform="translate(805, 22)">
+    <rect x="0" y="0" width="335" height="36" rx="8" fill="#24365C" stroke="#C8A24A" stroke-width="1"/>
+    <line x1="16" y1="18" x2="48" y2="18" stroke="#E8C773" stroke-width="2.5" marker-start="url(#arrowGold)" marker-end="url(#arrowGold)"/>
+    <text x="56" y="22" fill="#FFFFFF" font-size="11.5" font-weight="600">Many-to-many</text>
+    <line x1="170" y1="18" x2="202" y2="18" stroke="#CBD5E1" stroke-width="2" marker-end="url(#arrowNavy)"/>
+    <text x="210" y="22" fill="#FFFFFF" font-size="11.5" font-weight="600">One-to-many (1:N)</text>
+  </g>
+
+  <!-- ==================== RELATION LINES (drawn behind boxes) ==================== -->
+
+  <!-- M:N Trainers <-> Activities -->
+  <path d="M 320 210 L 425 210" fill="none" stroke="#B68B2E" stroke-width="3" marker-start="url(#arrowGold)" marker-end="url(#arrowGold)"/>
+  <rect x="333" y="182" width="78" height="22" rx="11" fill="#FFF8E7" stroke="#B68B2E" stroke-width="1.2"/>
+  <text x="372" y="197" text-anchor="middle" fill="#8A6414" font-size="11" font-weight="700">M : N</text>
+
+  <!-- 1:N Activities -> TimeSlots -->
+  <path d="M 730 210 L 845 210" fill="none" stroke="#1B2A4A" stroke-width="2.2" marker-end="url(#arrowNavy)"/>
+  <rect x="752" y="185" width="72" height="20" rx="10" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="1"/>
+  <text x="788" y="199" text-anchor="middle" fill="#1B2A4A" font-size="11" font-weight="700">1 : N</text>
+
+  <!-- 1:N TimeSlots -> Bookings -->
+  <path d="M 995 322 L 995 405" fill="none" stroke="#1B2A4A" stroke-width="2.2" marker-end="url(#arrowNavy)"/>
+  <rect x="960" y="352" width="70" height="20" rx="10" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="1"/>
+  <text x="995" y="366" text-anchor="middle" fill="#1B2A4A" font-size="11" font-weight="700">1 : N</text>
+
+  <!-- M:N Activities <-> Memberships (optional / shown on class page) -->
+  <path d="M 578 360 L 578 430" fill="none" stroke="#B68B2E" stroke-width="2.2" stroke-dasharray="6,4" marker-start="url(#arrowGold)" marker-end="url(#arrowGold)"/>
+  <rect x="520" y="384" width="116" height="20" rx="10" fill="#FFF8E7" stroke="#B68B2E" stroke-width="1"/>
+  <text x="578" y="398" text-anchor="middle" fill="#8A6414" font-size="10.5" font-weight="700">included in (M : N)</text>
+
+  <!-- 1:N Facilities -> Activities (studio/room) -->
+  <path d="M 320 510 L 385 510 L 385 310 L 425 310" fill="none" stroke="#1B2A4A" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrowNavy)"/>
+  <rect x="350" y="405" width="70" height="20" rx="10" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="1"/>
+  <text x="385" y="419" text-anchor="middle" fill="#1B2A4A" font-size="10.5" font-weight="700">1 : N</text>
+
+  <!-- ==================== COLLECTION CARDS ==================== -->
+
+  <!-- TRAINERS -->
+  <g transform="translate(45, 115)" filter="url(#shadow)">
+    <rect width="275" height="225" rx="10" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="1.5"/>
+    <path d="M 0 10 a 10 10 0 0 1 10 -10 h 255 a 10 10 0 0 1 10 10 v 34 h -275 z" fill="#1B2A4A"/>
+    <text x="16" y="29" fill="#FFFFFF" font-size="15" font-weight="700">trainers</text>
+    <text x="259" y="28" text-anchor="end" fill="#E8C773" font-size="11" font-weight="600">Collection</text>
+    <text x="16" y="68" fill="#1B2A4A" font-size="12.5"><tspan font-weight="700">name</tspan>  <tspan fill="#64748B">text · required</tspan></text>
+    <text x="16" y="92" fill="#1B2A4A" font-size="12.5"><tspan font-weight="700">slug</tspan>  <tspan fill="#64748B">text · unique</tspan></text>
+    <text x="16" y="116" fill="#1B2A4A" font-size="12.5"><tspan font-weight="700">specialties</tspan>  <tspan fill="#64748B">text</tspan></text>
+    <text x="16" y="140" fill="#1B2A4A" font-size="12.5"><tspan font-weight="700">bio</tspan>  <tspan fill="#64748B">textarea</tspan></text>
+    <text x="16" y="164" fill="#1B2A4A" font-size="12.5"><tspan font-weight="700">photo</tspan>  <tspan fill="#64748B">upload → media</tspan></text>
+    <line x1="12" y1="179" x2="263" y2="179" stroke="#E5DED2" stroke-width="1"/>
+    <text x="16" y="200" fill="#8A6414" font-size="12"><tspan font-weight="700">activities</tspan>  <tspan>join ← activities.trainers</tspan></text>
+  </g>
+
+  <!-- ACTIVITIES -->
+  <g transform="translate(425, 100)" filter="url(#shadow)">
+    <rect width="305" height="260" rx="10" fill="#FFFFFF" stroke="#C8A24A" stroke-width="2.2"/>
+    <path d="M 0 10 a 10 10 0 0 1 10 -10 h 285 a 10 10 0 0 1 10 10 v 36 h -305 z" fill="#1B2A4A"/>
+    <text x="16" y="29" fill="#FFFFFF" font-size="15.5" font-weight="700">activities</text>
+    <text x="289" y="28" text-anchor="end" fill="#E8C773" font-size="11" font-weight="600">Group classes</text>
+    <text x="16" y="68" fill="#1B2A4A" font-size="12.5"><tspan font-weight="700">name</tspan>  <tspan fill="#64748B">text · required</tspan></text>
+    <text x="16" y="90" fill="#1B2A4A" font-size="12.5"><tspan font-weight="700">slug</tspan>  <tspan fill="#64748B">text · unique</tspan></text>
+    <text x="16" y="112" fill="#1B2A4A" font-size="12.5"><tspan font-weight="700">category</tspan>  <tspan fill="#64748B">relaxation | cardio | strength | dance</tspan></text>
+    <text x="16" y="134" fill="#1B2A4A" font-size="12.5"><tspan font-weight="700">durationMinutes</tspan>  <tspan fill="#64748B">number (e.g. 60)</tspan></text>
+    <text x="16" y="156" fill="#1B2A4A" font-size="12.5"><tspan font-weight="700">intensity</tspan>  <tspan fill="#64748B">low | medium | high</tspan></text>
+    <text x="16" y="178" fill="#1B2A4A" font-size="12.5"><tspan font-weight="700">audience</tspan>  <tspan fill="#64748B">text (e.g. beginners)</tspan></text>
+    <text x="16" y="200" fill="#1B2A4A" font-size="12.5"><tspan font-weight="700">priceDropIn</tspan>  <tspan fill="#64748B">number · ≥ 0</tspan></text>
+    <text x="16" y="222" fill="#8A6414" font-size="12"><tspan font-weight="700">trainers</tspan>  <tspan>rel (hasMany) → trainers</tspan></text>
+    <text x="16" y="244" fill="#1B2A4A" font-size="12"><tspan font-weight="700">facility / memberships / timeSlots</tspan></text>
+  </g>
+
+  <!-- TIME SLOTS -->
+  <g transform="translate(845, 115)" filter="url(#shadow)">
+    <rect width="290" height="207" rx="10" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="1.5"/>
+    <path d="M 0 10 a 10 10 0 0 1 10 -10 h 270 a 10 10 0 0 1 10 10 v 34 h -290 z" fill="#2A4069"/>
+    <text x="16" y="29" fill="#FFFFFF" font-size="15" font-weight="700">timeSlots</text>
+    <text x="274" y="28" text-anchor="end" fill="#E3D7C3" font-size="11" font-weight="600">Bookable sessions</text>
+    <text x="16" y="68" fill="#1B2A4A" font-size="12.5"><tspan font-weight="700">activity / clinic</tspan>  <tspan fill="#64748B">rel → activities</tspan></text>
+    <text x="16" y="92" fill="#1B2A4A" font-size="12.5"><tspan font-weight="700">startsAt</tspan>  <tspan fill="#64748B">date (UTC, Brussels UI)</tspan></text>
+    <text x="16" y="116" fill="#1B2A4A" font-size="12.5"><tspan font-weight="700">places</tspan>  <tspan fill="#64748B">number · integer ≥ 1</tspan></text>
+    <text x="16" y="140" fill="#1B2A4A" font-size="12.5"><tspan font-weight="700">label</tspan>  <tspan fill="#64748B">virtual text (Brussels time)</tspan></text>
+    <line x1="12" y1="156" x2="278" y2="156" stroke="#E5DED2" stroke-width="1"/>
+    <text x="16" y="180" fill="#1B2A4A" font-size="12"><tspan font-weight="700">bookings</tspan>  <tspan fill="#64748B">join ← bookings.timeSlot (editors)</tspan></text>
+  </g>
+
+  <!-- FACILITIES -->
+  <g transform="translate(45, 430)" filter="url(#shadow)">
+    <rect width="275" height="190" rx="10" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="1.5"/>
+    <path d="M 0 10 a 10 10 0 0 1 10 -10 h 255 a 10 10 0 0 1 10 10 v 34 h -275 z" fill="#1B2A4A"/>
+    <text x="16" y="29" fill="#FFFFFF" font-size="15" font-weight="700">facilities</text>
+    <text x="259" y="28" text-anchor="end" fill="#E8C773" font-size="11" font-weight="600">Collection</text>
+    <text x="16" y="68" fill="#1B2A4A" font-size="12.5"><tspan font-weight="700">name</tspan>  <tspan fill="#64748B">text · required</tspan></text>
+    <text x="16" y="92" fill="#1B2A4A" font-size="12.5"><tspan font-weight="700">slug</tspan>  <tspan fill="#64748B">text · unique</tspan></text>
+    <text x="16" y="116" fill="#1B2A4A" font-size="12.5"><tspan font-weight="700">area</tspan>  <tspan fill="#64748B">fitness | wellness | studio</tspan></text>
+    <text x="16" y="140" fill="#1B2A4A" font-size="12.5"><tspan font-weight="700">description</tspan>  <tspan fill="#64748B">textarea</tspan></text>
+    <text x="16" y="164" fill="#1B2A4A" font-size="12.5"><tspan font-weight="700">photo</tspan>  <tspan fill="#64748B">upload → media</tspan></text>
+  </g>
+
+  <!-- MEMBERSHIPS -->
+  <g transform="translate(425, 430)" filter="url(#shadow)">
+    <rect width="305" height="190" rx="10" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="1.5"/>
+    <path d="M 0 10 a 10 10 0 0 1 10 -10 h 285 a 10 10 0 0 1 10 10 v 34 h -305 z" fill="#1B2A4A"/>
+    <text x="16" y="29" fill="#FFFFFF" font-size="15" font-weight="700">memberships</text>
+    <text x="289" y="28" text-anchor="end" fill="#E8C773" font-size="11" font-weight="600">Collection</text>
+    <text x="16" y="68" fill="#1B2A4A" font-size="12.5"><tspan font-weight="700">name</tspan>  <tspan fill="#64748B">text (Basic, Premium, All-in)</tspan></text>
+    <text x="16" y="92" fill="#1B2A4A" font-size="12.5"><tspan font-weight="700">slug</tspan>  <tspan fill="#64748B">text · unique</tspan></text>
+    <text x="16" y="116" fill="#1B2A4A" font-size="12.5"><tspan font-weight="700">monthlyPrice</tspan>  <tspan fill="#64748B">number · ≥ 0</tspan></text>
+    <text x="16" y="140" fill="#1B2A4A" font-size="12.5"><tspan font-weight="700">includesGroupClasses</tspan>  <tspan fill="#64748B">checkbox</tspan></text>
+    <text x="16" y="164" fill="#1B2A4A" font-size="12.5"><tspan font-weight="700">summary</tspan>  <tspan fill="#64748B">textarea</tspan></text>
+  </g>
+
+  <!-- BOOKINGS -->
+  <g transform="translate(845, 405)" filter="url(#shadow)">
+    <rect width="290" height="215" rx="10" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="1.5"/>
+    <path d="M 0 10 a 10 10 0 0 1 10 -10 h 270 a 10 10 0 0 1 10 10 v 34 h -290 z" fill="#1B2A4A"/>
+    <text x="16" y="29" fill="#FFFFFF" font-size="15" font-weight="700">bookings</text>
+    <text x="274" y="28" text-anchor="end" fill="#E8C773" font-size="11" font-weight="600">Transactional</text>
+    <text x="16" y="68" fill="#1B2A4A" font-size="12.5"><tspan font-weight="700">timeSlot</tspan>  <tspan fill="#64748B">rel → timeSlots · required</tspan></text>
+    <text x="16" y="92" fill="#1B2A4A" font-size="12.5"><tspan font-weight="700">name</tspan>  <tspan fill="#64748B">text · required (codeField)</tspan></text>
+    <text x="16" y="116" fill="#1B2A4A" font-size="12.5"><tspan font-weight="700">email</tspan>  <tspan fill="#64748B">email · required</tspan></text>
+    <text x="16" y="140" fill="#1B2A4A" font-size="12.5"><tspan font-weight="700">note</tspan>  <tspan fill="#64748B">textarea · optional</tspan></text>
+    <text x="16" y="164" fill="#1B2A4A" font-size="12.5"><tspan font-weight="700">requestId</tspan>  <tspan fill="#64748B">text · unique (idempotency)</tspan></text>
+    <line x1="12" y1="178" x2="278" y2="178" stroke="#E5DED2" stroke-width="1"/>
+    <text x="16" y="198" fill="#64748B" font-size="11.2">Editors only in /admin (private data)</text>
+  </g>
+
+  <!-- TREATMENTS (standalone note card on bottom? Let's place cleanly below or bottom bar) -->
+  <g transform="translate(45, 642)">
+    <rect width="1090" height="42" rx="8" fill="#FFFFFF" stroke="#C8A24A" stroke-width="1.2"/>
+    <text x="18" y="26" fill="#1B2A4A" font-size="12.5"><tspan font-weight="700">treatments</tspan>  <tspan fill="#64748B">(standalone info collection, not bookable online in v1):  name · slug · category (massage | facial | body | ritual) · durationMinutes · price · description · photo</tspan></text>
+  </g>
+</svg>

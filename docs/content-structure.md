@@ -2,152 +2,96 @@ For teams; a learner working alone can delete this file.
 
 # Content and structure
 
-What content your site holds and how it is organised. It is read by everyone who adds a page or a
-field, so the site keeps one structure.
+Written by: Eric
 
-**How to fill in this file**
+What content VITALIS holds and how it is organised. Everyone who adds a page or a field reads this document so the site keeps one consistent structure. It aligns with `docs/brief.md` (D1), `docs/requirements.md` (D2: R1–R14), and our team concept (`VITALIS – Fitness, Wellness & Recovery`).
 
-- Write your own text in the lines and tables under each grey box.
-- Replace every TODO, and the hint after it, with your own text. A section that still holds a TODO
-  counts as not filled in.
-- Delete a line or a table row that you do not use.
-- The grey boxes are guidance. The course's checks do not read them, so you may keep them or delete
-  them. In the editor, a box is every line from the one that starts with `<table` to the line
-  `</td></tr></table>`: to delete a box, delete all of those lines.
-
-Write under the title who wrote this document, by first name or GitHub username.
-
-The collection your transactional task saves into is also named in `src/course-check.config.ts`,
-with the text field that names a record: the course's checks read them there. Fill it in when your
-own task replaces the booking example.
+The collection our transactional task saves into is configured in `src/course-check.config.ts`: `collection: 'bookings'`, `nameField: 'name'`.
 
 ## Content inventory
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write one row per piece of content the site needs, and add a row for each further
-piece. Start with the content each user task needs. The columns:
-- **Content:** the piece of content, with anything you do not know about it yet.
-- **User question:** what the user needs to decide or do.
-- **Source:** the evidence you can check the content against.
-- **Kept up to date by:** the role you propose for it.
-- **Pages:** the pages that show it.
-- **Status:** to write, written or checked.
-
-**Example:** Event dates, times and seats. User question: when is it, and is there room? Source: the
-library's events calendar. Kept up to date by: the events coordinator, in `/admin`. Pages: the events
-list and each event's page. Status: checked.
-
-</td></tr></table>
-
 | Content | User question | Source | Kept up to date by (a role) | Pages | Status |
 | --- | --- | --- | --- | --- | --- |
-| TODO: | TODO: | TODO: | TODO: | TODO: | TODO: to write, written or checked |
-| TODO: | TODO: | TODO: | TODO: | TODO: | TODO: |
+| Group classes (`activities`): name, summary, category (including Relaxation), duration in minutes, intensity, target audience, drop-in price / membership inclusion | What group classes exist, which ones help me relax, and does a class suit me before I book? | `docs/brief.md`, `VITALIS_Concept.pdf`, and R5/R6 in `docs/requirements.md` | Content model and data (in `/admin`) | Home, Group classes (`/clinics`), class detail (`/clinics/<slug>`) | to write |
+| Bookable class sessions (`timeSlots`): day, start time (Brussels time), total places, places left | When does the class run, and is there still a place left? | Club timetable (test data), R1/R2 in `docs/requirements.md` | Content model and data (in `/admin`) | Group classes (`/clinics`), class detail (`/clinics/<slug>`) | to write |
+| Class bookings (`bookings`): time slot, user name, e-mail address, optional note | Is my place saved, and how many people are coming to this class? | Booking form submissions (made-up test data only), R1–R4/R13 | Transactional task & front-desk editors (in `/admin`) | Class detail (`/clinics/<slug>`), Confirmation (`/clinics/<slug>/booked`), `/admin` | to write |
+| Trainers (`trainers`): name, specialties, short biography, photo, classes taught | Who teaches each class, and what other classes does this trainer teach? | Fictional club roster, R6/R7 | Content model and data (in `/admin`) | Trainers (`/trainers`), class detail (`/clinics/<slug>`) | to write |
+| Fitness & wellness facilities (`facilities`): name, area (fitness / wellness / studio), description, photo | What machines, saunas, pools, or studios does VITALIS offer? | `VITALIS_Concept.pdf` | Design and accessibility (in `/admin`) | Fitness (`/fitness`), Wellness (`/wellness`) | to write |
+| Wellness treatments (`treatments`): name, category (massage, facial, body, ritual), duration in minutes, price, description | What massages and recovery treatments are available on site? | `VITALIS_Concept.pdf` (informational only in v1; no online booking) | Informational task (in `/admin`) | Treatments (`/treatments`) | to write |
+| Memberships (`memberships`): name (Basic, Premium, All-in), monthly price, whether group classes are included, summary | What does each membership include, and which ones cover group classes? | `VITALIS_Concept.pdf`, R6, `SiteFacts` pricing rule | Content model and data (in `/admin`) | Memberships (`/memberships`), class detail (`/clinics/<slug>`) | to write |
+| Club contact details & location (`SiteFacts` global): full street address, e-mail address, pricing rule, map pin | Where is VITALIS so I can type the address into my GPS, and how do I reach them? | `docs/brief.md` (`Kortrijksesteenweg 100, 9000 Gent`), R8 | Releases and repository (in `/admin`) | Contact (`/contact`), Footer | written |
+| Privacy notice (`pages`: `privacy`): what data bookings store, why, who sees it, how long it is kept | What happens to my name and e-mail address when I book? | `src/seed/seed.ts` and R13 | Research and testing (in `/admin`) | Privacy (`/privacy`) | written |
+| About story & photo credits (`pages`: `about`) | Who runs VITALIS, and where do the photos come from? | `src/seed/seed.ts` and `src/seed/images/SOURCES.md` | Design and accessibility (in `/admin`) | About (`/about`) | written |
 
 ## Content model
 
-<table width="100%"><tr></tr><tr><td>
+This model defines **six topic collections** (`activities`, `trainers`, `treatments`, `facilities`, `memberships`, `bookings`), plus `timeSlots` for bookable sessions (`users`, `members`, `media`, `pages`, and `throttle` are system collections and do not count toward the topic minimum).
 
-**Guidance.** Draw the model before you build it. Then write here:
-- each collection with its fields. Your model has at least four collections of your own topic;
-  users, media and pages do not count;
-- each relation between two collections: one-to-many or many-to-many;
-- your one many-to-many relation, and the page that shows it from each side;
-- a picture of your drawing. A photo of a paper drawing is fine.
-
-Upload the picture to the `docs/` folder on GitHub (**Add file**, then **Upload files**), and show
-it with a line such as `![Our content model](content-model.jpg)`. Give the file a name without
-spaces, and write that name with the same capitals. Keep faces and names out of the photo.
-
-**Example:** Events: title, date, start time, seats, age group. Speakers: name, short biography.
-Rooms: name, floor. Reservations: name, e-mail address. Each event takes place in one room, and
-each reservation is for one event (both one-to-many). Events and speakers are many-to-many: each
-event's page lists its speakers, and each speaker's page lists their events.
-
-</td></tr></table>
+> **Alignment with the starter code:** Until the schema migration PR renames the starter slug, the existing working routes use `clinics` (displayed as **Group classes**), `timeSlots`, and `bookings`. That way the transactional booking flow (`src/course-check.config.ts`) and all Playwright tests stay green while we roll out the full VITALIS collections in one clean migration PR created by the content-model pair (Eric and Kobe).
 
 | Collection | Its fields |
 | --- | --- |
-| TODO: | TODO: |
-| TODO: | TODO: |
-| TODO: | TODO: |
-| TODO: | TODO: |
+| `activities` *(currently starter slug `clinics`)* | `name` (text, required), `slug` (text, unique, index), `category` (select: `relaxation`, `cardio`, `strength`, `dance`, required), `durationMinutes` (number, positive integer, required), `intensity` (select: `low`, `medium`, `high`, required), `audience` (text, e.g. "Beginners and all levels", required), `priceDropIn` (number, min 0, required), `summary` (textarea, required), `day` (select), `startTime` (text, 24h), `endTime` (text, 24h), `photo` (upload → `media`), `trainers` (relationship → `trainers`, `hasMany: true`), `facility` (relationship → `facilities`), `memberships` (relationship → `memberships`, `hasMany: true`), `timeSlots` (join ← `timeSlots.activity` / `clinic`) |
+| `timeSlots` | `activity` / `clinic` (relationship → `activities` / `clinics`, required), `startsAt` (date, UTC stored, displayed in Europe/Brussels time, required), `places` (number, integer ≥ 1, required), `label` (virtual text for `/admin`), `bookings` (join ← `bookings.timeSlot`, editors-only read) |
+| `bookings` *(transactional)* | `timeSlot` (relationship → `timeSlots`, required), `name` (text, required — configured as `nameField` in `src/course-check.config.ts`), `email` (email, required), `note` (textarea, optional), `member` (relationship → `members`, hidden while members area is off), `requestId` (text, unique, read-only idempotency key) |
+| `trainers` | `name` (text, required), `slug` (text, unique, index), `specialties` (text, required), `bio` (textarea, required), `photo` (upload → `media`), `activities` (join ← `activities.trainers`) |
+| `treatments` | `name` (text, required), `slug` (text, unique, index), `category` (select: `massage`, `facial`, `body`, `ritual`, required), `durationMinutes` (number, positive integer, required), `price` (number, min 0, required), `description` (textarea, required), `photo` (upload → `media`) |
+| `facilities` | `name` (text, required), `slug` (text, unique, index), `area` (select: `fitness`, `wellness`, `studio`, required), `description` (textarea, required), `photo` (upload → `media`) |
+| `memberships` | `name` (text, required — Basic, Premium, All-in), `slug` (text, unique, index), `monthlyPrice` (number, min 0, required), `includesGroupClasses` (checkbox, required), `summary` (textarea, required), `activities` (join ← `activities.memberships`) |
 
 | Relation between | One-to-many or many-to-many |
 | --- | --- |
-| TODO: two collections | TODO: |
-| TODO: two collections | TODO: |
+| `activities` and `timeSlots` | One-to-many: each group class has many bookable time slots; each time slot belongs to exactly one class (stored on `timeSlots.activity` / `clinic`, reverse `join` on `activities`). |
+| `timeSlots` and `bookings` | One-to-many: each time slot has many bookings (up to `places`); each booking is for exactly one time slot (stored on `bookings.timeSlot`, editors-only reverse `join` on `timeSlots`). |
+| `facilities` and `activities` | One-to-many: each studio/room facility hosts many group classes; each class takes place in one studio (`activities.facility`). |
+| `activities` and `trainers` | Many-to-many: a trainer teaches multiple group classes, and a group class can be taught by multiple trainers (stored on `activities.trainers` with `hasMany: true`, reverse `join` on `trainers.activities`). |
+| `activities` and `memberships` | Many-to-many: a membership includes multiple group classes, and a class can be included in multiple memberships (`activities.memberships` with `hasMany: true`, reverse `join` on `memberships.activities`). |
 
-- **Our many-to-many:** TODO: the two collections, and the page that shows it from each side
-- **Our drawing:** TODO: the line that shows the picture
+- **Our many-to-many:** `trainers` and `activities` (group classes) — shown from both sides: each **Group class** detail page (`/clinics/<slug>`) lists every trainer who teaches it with links to their profiles, and each **Trainer** detail page (`/trainers/<slug>`) lists every group class that trainer teaches with links back to each class (fulfilling R7).
+- **Our drawing:** ![Our content model](content-model.svg)
 
 ## Sitemap
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** List your 6 to 9 pages in the first table, one row each. A page counts when a user can
-reach it from the home page through links. A page that shows one record, such as each event's own
-page, counts once. The three pages in the second table do not count towards the 6 to 9: give their
-addresses.
-
-**Example:** Events (`/events`): the list of coming events, with its filters. It leads to each
-event's page (`/events/<slug>`), which shows the seats left and the reservation form.
-
-</td></tr></table>
+VITALIS stays within the 6–9 page limit (9 main pages, counting detail views once each).
 
 | Page | Address | Its job | Leads to |
 | --- | --- | --- | --- |
-| TODO: | TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: | TODO: |
+| Home | `/` | Introduces VITALIS ("Train. Recover. Recharge."), highlights group classes and wellness, and links directly to booking and relaxation classes | Group classes, Fitness, Wellness, Treatments, Trainers, Memberships, About, Contact |
+| Fitness | `/fitness` | Presents strength machines, cardio zone, and free weights from `facilities` (`area = fitness`) | Group classes, Memberships, Contact |
+| Group classes | `/clinics` *(target `/classes` after rename PR)* | Lists all group classes with the **Relaxation** category filter (Task 2), duration, intensity, and places left | Each group class detail page (`/clinics/<slug>`) |
+| Group class detail & booking | `/clinics/<slug>` | Shows full class details (description, duration, intensity, audience, price/memberships, trainers) and the booking form with available time slots (Task 1) | Confirmation page (`/clinics/<slug>/booked`), Trainer pages (`/trainers/<slug>`), Memberships |
+| Wellness | `/wellness` | Presents saunas, steam bath, jacuzzi, pool, and relaxation room from `facilities` (`area = wellness`) | Treatments, Memberships |
+| Treatments | `/treatments` | Informational overview of massages, facial, body, and ritual treatments with duration and price (not bookable online in v1) | Wellness, Contact |
+| Trainers | `/trainers` *(and `/trainers/<slug>`)* | Lists all trainers with specialties and links to the classes each trainer teaches (reverse side of the many-to-many relation, R7) | Each group class detail page (`/clinics/<slug>`) |
+| Memberships | `/memberships` | Compares Basic, Premium, and All-in formulas and shows which memberships include group classes | Group classes, Contact |
+| Contact | `/contact` | Shows the full copyable club address (`Kortrijksesteenweg 100, 9000 Gent`), e-mail address, and map (R8) | Home, About |
 
 | Page that does not count | Address |
 | --- | --- |
-| The confirmation page | TODO: |
-| The privacy page | TODO: |
-| The not-found page | TODO: what a user sees at an address that does not exist |
+| The confirmation page | `/clinics/<slug>/booked` — shows the saved class, day, time, and made-up data notice |
+| The privacy page | `/privacy` — explains what booking data is stored, why, who can see it, and how long it is kept |
+| The not-found page | Any address that does not exist (Next.js `not-found.tsx`) — explains the page was not found and links back to Home and Group classes |
 
 ## Navigation labels
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** List the words in your main menu, in the order they appear. Choose the words your
-users use, and give your reason where a choice was not obvious.
-
-**Example:** "Home", "What's on", "Speakers", "Visit us", "About". We chose "What's on" over
-"Events" because users ask the library's desk "what's on this week?".
-
-</td></tr></table>
-
-- **The words in our main menu:** TODO: in the order they appear
-- **Why users will understand these words:** TODO:
+- **The words in our main menu:** `Home`, `Fitness`, `Group classes`, `Wellness`, `Treatments`, `Trainers`, `Memberships`, `About`, `Contact` (or grouped in the top bar with secondary links in the footer so the header stays compact on phone widths).
+- **Why users will understand these words:** They match the exact vocabulary in `VITALIS_Concept.pdf` and `docs/brief.md`. Users immediately recognise **"Group classes"** as the bookable timetable (instead of the starter's "Clinics"), **"Wellness"** and **"Treatments"** clearly separate facilities from massages, and **"Contact"** is where gym visitors expect the address and map.
 
 ## Each user task, step by step
 
-<table width="100%"><tr></tr><tr><td>
+**Task 1:** Book a place in a group class on a chosen day and time (transactional, R1–R4, R10–R13)
 
-**Guidance.** Write a numbered list per task, and add a line for each step. Each step names the
-page, what the user does and what they see next. The last step is the outcome of the task. Use the
-words your buttons and links show: someone who has never seen your site must be able to follow the
-steps on the live site without asking you.
+1. On the **Home** page (`/`), the user selects **Group classes** in the main menu.
+2. The **Group classes** page (`/clinics`) lists the available classes with their schedule, summary, and how many places are left. The user opens a class that still has places left (for example, a yoga class) by clicking its card or **Book a time slot**.
+3. The class detail page (`/clinics/<slug>`) shows the description, duration, intensity, target audience, trainers, available time slots with remaining places, and the booking form.
+4. The user selects a time slot that still has places left, fills in a made-up **Name** and valid **E-mail address** (and an optional note), and clicks the submit button to confirm the booking.
+5. If any required field is empty, the e-mail address is invalid, or the slot is full, the booking is not saved, an inline message explains what to fix, and the user's typed values stay in the form (R2, R3).
+6. When valid and space is available, the user lands on the confirmation page (`/clinics/<slug>/booked`) showing the class name, day, time, and the notice: *"Your booking is saved. This is a practice project: use made-up details; no one will contact you."* The booking is stored in `/admin` under **Bookings** (R1, R4).
 
-**Example:** Task 1: reserve a seat.
-1. On the home page, the user chooses "What's on" in the menu.
-2. The events list shows the coming events. The user opens "Meet the author".
-3. The event's page shows "12 seats left" and the reservation form.
-4. The user fills in a name and an e-mail address, and chooses **Reserve my seat**.
-5. The confirmation says: "Your seat is reserved. This is a practice project: use made-up details."
+**Task 2:** Find the group classes that help you relax (informational, R5–R7, R10–R11)
 
-</td></tr></table>
-
-**Task 1:** TODO: the name of your primary task
-
-1. TODO: the page, what the user does, and what they see next
-2. TODO: the next step
-3. TODO: the last step, which is the outcome of the task
-
-**Task 2:** TODO: the name of your second task
-
-1. TODO: the page, what the user does, and what they see next
-2. TODO: the next step
-3. TODO: the last step, which is the outcome of the task
+1. On the **Home** page (`/`), the user selects **Group classes** in the main menu.
+2. On the **Group classes** page (`/clinics`), all group classes are shown. The user activates the **Relaxation** filter.
+3. The list updates to show only classes in the `relaxation` category (such as Yoga and Pilates), hiding high-intensity classes such as HIIT or Spinning.
+4. The user opens a relaxing class to inspect its description, duration in minutes, intensity, target audience, drop-in price or included memberships, and the trainers who teach it (with links to each trainer's page under **Trainers**).
+5. When the user removes the **Relaxation** filter (or selects **All classes**), every group class is displayed again.
