@@ -1,14 +1,17 @@
 // The group classes' list page, where the menu's "Group classes" link goes. It lists every clinic
-// with a link to its own page. Until an editor adds a clinic in /admin, it says so honestly and
-// explains what the clinic will be, instead of showing an empty page.
+// with its next times, the places left in each, and a link to its own page. Until an editor adds a
+// clinic in /admin, it says so honestly and explains what the clinic will be, instead of showing an
+// empty page.
 import type { Metadata } from 'next'
 import { getPayload } from 'payload'
 import { ButtonLink } from '@/components/site/ButtonLink'
 import { FramedCard } from '@/components/site/FramedCard'
 import { Notice } from '@/components/site/Notice'
 import { PageTitle } from '@/components/site/PageTitle'
+import { PlacesLeft } from '@/components/site/PlacesLeft'
 import { formatWhen, imageFrom } from '@/lib/format'
 import config from '@/payload.config'
+import { upcomingSlots } from '@/tasks/book-slot/upcomingSlots'
 
 export const dynamic = 'force-dynamic'
 
@@ -25,6 +28,8 @@ export default async function ClinicsPage() {
   const payload = await getPayload({ config })
   // Newest first: the clinic added last is usually the one that is on now.
   const clinics = (await payload.find({ collection: 'clinics', sort: '-createdAt', depth: 0, limit: 20 })).docs
+  // The next times of every class on this page, with the places left in each.
+  const slots = await upcomingSlots(payload, clinics.map((clinic) => clinic.id))
   const picture = (await payload.find({ collection: 'media', where: { filename: { contains: CLINIC_IMAGE } }, limit: 1 })).docs[0]
 
   return (
@@ -46,7 +51,11 @@ export default async function ClinicsPage() {
               <FramedCard title={clinic.name} href={`/clinics/${clinic.slug}`} accent="coral" headingLevel="h2">
                 <p className="font-semibold">{formatWhen(clinic)}</p>
                 <p>{clinic.summary}</p>
-                <ButtonLink href={`/clinics/${clinic.slug}`} className="w-fit">Book a time slot</ButtonLink>
+                <PlacesLeft slots={slots.get(clinic.id) ?? []} />
+                <ButtonLink href={`/clinics/${clinic.slug}`} className="w-fit">
+                  {/* Only promise a booking when a place is left. */}
+                  {slots.get(clinic.id)?.some((slot) => slot.placesLeft > 0) ? 'Book a time slot' : 'See this class'}
+                </ButtonLink>
               </FramedCard>
             </li>
           ))}
