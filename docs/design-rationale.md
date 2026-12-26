@@ -126,4 +126,26 @@ The filter states above are design requirements, not verified implementation. Co
 
 - **What differs from the starter:** A forest-and-cream identity with muted accents, serif display typography, softer card corners instead of thick coloured offsets, a VITALIS wordmark, service overview, and a class-focused home with a clear primary action. Legacy cycling text is excluded from the home fallback. The generated studio image is intended to replace cycling imagery when uploaded by a CMS editor.
 - **What we kept from the starter, and why it fits our users:** Semantic headings, real links and buttons, visible keyboard focus, skip link, wrapping navigation, labels and native radio buttons. The booking code stays with the transactional task owner. These choices support the phone and laptop users described in D1.
-- **Verification before merge:** Compare preview at 390 px and 1100 px; also run R11 at 360 px, R10 keyboard-only and R12 contrast. Check both tasks when real example class records and filter exist. Record actual results with Jaro in D6 and update this rationale; do not mark unperformed tests as passed. No personal data in test bookings.
+- **Verification before merge:** See the dated preview results below. Complete the remaining checks after the real example classes and filter exist.
+
+## Preview verification — 26 December 2026
+
+Preview: [VITALIS design branch](https://vitalis-site-git-maxim-vitalis-design-accessibility-acme-53d1.vercel.app/). AI-assisted browser checks of the preview (before this documentation-only commit).
+
+| Check | Observed result |
+| --- | --- |
+| Home at 390 px | Viewport 390 px, document width 390 px; navigation wraps and services stack vertically. No horizontal scrolling. |
+| Home at 1100 px | Viewport 1100 px, document width 1100 px; service columns, hero and booking information fit. |
+| R11, 360 px | Home and Group classes both measured 360 px document width at 360 px viewport. |
+| Group classes at 1100 px | Document width equals viewport width (1100 px). |
+| Headings | Home has an H1 followed by two main H2 sections; service titles are H3s under Find your balance. |
+| Keyboard focus (partial R10) | Tab moved to the VITALIS logo, Home, then Group classes; each had a solid 3 px outline. Complete keyboard-only booking/filter flows remain untested. |
+| Class navigation | Explore group classes opened the Group classes page. It honestly says bookings are not open yet. |
+| Contrast (R12, code-level) | Calculations recorded above; no claim of a complete automated accessibility audit. |
+| Images and forms | The home currently uses a text-only hero fallback. The class list still shows an old bicycle repair image with descriptive alt text. The new fitness image requires CMS editor coordination. No booking form or filter was available for an end-to-end check. |
+
+Screenshots of the home preview at the two requested widths, showing the visible focus ring on Group classes:
+
+- [Both actual screenshots in PR #6](https://github.com/kobeder/VITALIS-site/pull/6#issue-7294880200) (390 px and 1100 px).
+
+Outstanding team checks: Emiel and Kobe need to make the transactional and informational tasks available; then test both tasks with only the keyboard, check every form label and state and document actual outcomes with Jaro in D6. The CMS image replacement and review/merge are still pending. No booking or production data was changed.
