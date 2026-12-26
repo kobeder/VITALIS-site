@@ -1,153 +1,129 @@
-For teams; a learner working alone can delete this file.
-
 # Design rationale
 
-Why your site looks and behaves the way it does. It is read by whoever changes the design later, so
-they know what each choice protects.
-
-**How to fill in this file**
-
-- Write your own text in the lines and tables under each grey box.
-- Replace every TODO, and the hint after it, with your own text. A section that still holds a TODO
-  counts as not filled in.
-- Delete a line or a table row that you do not use.
-- The grey boxes are guidance. The course's checks do not read them, so you may keep them or delete
-  them. In the editor, a box is every line from the one that starts with `<table` to the line
-  `</td></tr></table>`: to delete a box, delete all of those lines.
-
-Write under the title who wrote this document, by first name or GitHub username.
+Written by: Maxim Cornelis (design and accessibility), with AI assistance; booking and filter details to be confirmed with Emiel and Kobe.
 
 ## Sketches
 
-<table width="100%"><tr></tr><tr><td>
+![VITALIS wireframe showing home, class list and booking on phone and laptop](vitalis-wireframes.svg)
 
-**Guidance.** Show your first sketches of the main pages, at phone width and at laptop width, and
-say in a few lines what you changed between them. Photos of paper sketches are fine.
-
-Upload each picture to the `docs/` folder on GitHub (**Add file**, then **Upload files**), and show
-it with a line such as `![Home page sketched at phone width](sketch-home-phone.jpg)`. Give the file
-a name without spaces, and write that name with the same capitals. Keep faces and names out of the
-photos.
-
-**Example:** In the first sketch the reservation form was on a page of its own. In the second it is
-on the event's page, under the seats left, so that the user sees both at once.
-
-</td></tr></table>
-
-- **Our sketches:** TODO: the lines that show your pictures, or links to them
-- **What we changed between them:** TODO:
+- These are design sketches, not screenshots of a completed website. The first draft puts the main action beside the introduction on laptop. On a phone the same action stays near the top, then the service sections and class information stack in one column. The booking keeps the class facts and available times before the personal details. A filter stays visible rather than being hidden in a menu.
+- Compared with the starter, the home uses a dedicated introduction, a three-service overview and a separate booking section; the header changes from a repair-themed mark to a VITALIS wordmark.
 
 ## Palette and type
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Define each colour once, as a custom property (a CSS variable) in
-`src/app/(site)/globals.css`, and write one row per colour. Then write one row per pair of text
-colour and background colour, with the contrast ratio you measured. Normal text needs at least 4.5:1,
-and large text at least 3:1. Add rows as you need them.
-
-**Example:** Text `#1d3557` on the page background `#f8f5ee`: 11.35:1, measured with WebAIM's
-Contrast Checker. We chose a warm background because the library's own posters use one.
-
-</td></tr></table>
+All values are defined once in `src/app/(site)/globals.css`. The state tokens reuse these colours rather than introducing new hex values.
 
 | Colour (its name and value) | What it is used for |
 | --- | --- |
-| TODO: | TODO: |
-| TODO: | TODO: |
+| ink `#20382E` | Primary text, headings and primary controls |
+| ink-soft `#465B50` | Secondary text, labels |
+| canvas `#F9F7F1` | Main page and control background |
+| line `#A9B6AA` | Decorative dividers and cards |
+| link `#285940` | Underlined text links and primary hover |
+| focus `#285940` | Keyboard focus ring |
+| blue-tint `#E5EDE5` | Secondary surfaces, info and footer |
+| mint `#9BB7A1` | Brand accent and success marker |
+| mint-tint `#DCE9DB` | Active navigation and success chip |
+| mint-wash `#EDF3EA` | Hero and selected slot |
+| purple `#A9B1C3` | Secondary decorative accent |
+| purple-tint `#E1E5EF` | Info chip |
+| purple-wash `#F1F3F8` | Alternate page surface |
+| coral `#C08371` | Warm decorative accent / error marker |
+| coral-tint `#F2DED6` | Error chip |
+| coral-wash `#FAEEE9` | Error message surface |
+| yellow `#D0B574` | Warning marker |
+| yellow-tint `#F2E6C7` | Warning chip |
+| yellow-wash `#FAF3E2` | Warning surface |
 
 | Text colour | Background colour | Contrast ratio | Measured with |
 | --- | --- | --- | --- |
-| TODO: | TODO: | TODO: | TODO: |
+| ink (#20382E) | canvas (#F9F7F1) | 11.76:1 | WCAG relative luminance calculation |
+| ink-soft (#465B50) | canvas (#F9F7F1) | 6.82:1 | WCAG relative luminance calculation |
+| link (#285940) | canvas (#F9F7F1) | 7.56:1 | WCAG relative luminance calculation |
+| ink (#20382E) | blue-tint (#E5EDE5) | 10.55:1 | WCAG relative luminance calculation |
+| ink-soft (#465B50) | blue-tint (#E5EDE5) | 6.12:1 | WCAG relative luminance calculation |
+| link (#285940) | blue-tint (#E5EDE5) | 6.78:1 | WCAG relative luminance calculation |
+| ink (#20382E) | mint-tint (#DCE9DB) | 10.03:1 | WCAG relative luminance calculation |
+| ink-soft (#465B50) | mint-tint (#DCE9DB) | 5.82:1 | WCAG relative luminance calculation |
+| link (#285940) | mint-tint (#DCE9DB) | 6.45:1 | WCAG relative luminance calculation |
+| ink (#20382E) | mint-wash (#EDF3EA) | 11.17:1 | WCAG relative luminance calculation |
+| ink-soft (#465B50) | mint-wash (#EDF3EA) | 6.48:1 | WCAG relative luminance calculation |
+| link (#285940) | mint-wash (#EDF3EA) | 7.18:1 | WCAG relative luminance calculation |
+| ink (#20382E) | purple-tint (#E1E5EF) | 9.99:1 | WCAG relative luminance calculation |
+| ink-soft (#465B50) | purple-tint (#E1E5EF) | 5.80:1 | WCAG relative luminance calculation |
+| link (#285940) | purple-tint (#E1E5EF) | 6.42:1 | WCAG relative luminance calculation |
+| ink (#20382E) | purple-wash (#F1F3F8) | 11.35:1 | WCAG relative luminance calculation |
+| ink-soft (#465B50) | purple-wash (#F1F3F8) | 6.58:1 | WCAG relative luminance calculation |
+| link (#285940) | purple-wash (#F1F3F8) | 7.29:1 | WCAG relative luminance calculation |
+| ink (#20382E) | coral-tint (#F2DED6) | 9.72:1 | WCAG relative luminance calculation |
+| ink-soft (#465B50) | coral-tint (#F2DED6) | 5.64:1 | WCAG relative luminance calculation |
+| link (#285940) | coral-tint (#F2DED6) | 6.25:1 | WCAG relative luminance calculation |
+| ink (#20382E) | coral-wash (#FAEEE9) | 11.08:1 | WCAG relative luminance calculation |
+| ink-soft (#465B50) | coral-wash (#FAEEE9) | 6.43:1 | WCAG relative luminance calculation |
+| link (#285940) | coral-wash (#FAEEE9) | 7.12:1 | WCAG relative luminance calculation |
+| ink (#20382E) | yellow-tint (#F2E6C7) | 10.15:1 | WCAG relative luminance calculation |
+| ink-soft (#465B50) | yellow-tint (#F2E6C7) | 5.89:1 | WCAG relative luminance calculation |
+| link (#285940) | yellow-tint (#F2E6C7) | 6.52:1 | WCAG relative luminance calculation |
+| ink (#20382E) | yellow-wash (#FAF3E2) | 11.39:1 | WCAG relative luminance calculation |
+| ink-soft (#465B50) | yellow-wash (#FAF3E2) | 6.61:1 | WCAG relative luminance calculation |
+| link (#285940) | yellow-wash (#FAF3E2) | 7.32:1 | WCAG relative luminance calculation |
+| canvas (#F9F7F1) | ink (#20382E) | 11.76:1 | WCAG relative luminance calculation |
+| canvas (#F9F7F1) | link (#285940) | 7.56:1 | WCAG relative luminance calculation |
 
-- **Our fonts and sizes:** TODO:
-- **Why these colours and fonts fit our users:** TODO:
+The ratios were calculated from the exact CSS sRGB hex values using the WCAG linearisation and (Llighter + 0.05)/(Ldarker + 0.05) formula; they are code-level measurements, not a Lighthouse or browser audit. Normal text must reach 4.5:1; large text 3:1. The focus ring uses the same dark green as links, with an offset of 3 px. Decorative borders do not carry the meaning of controls.
+
+- **Our fonts and sizes:** Georgia (serif) for headings, Hanken Grotesk (sans serif) for body text, system fallbacks. Body 17 px, small labels 14 px, headings 24–72 px using responsive clamps. Heading weight 700 and control labels are bold. 
+- **Why these colours and fonts fit our users:** The cream and muted natural green create a calm wellness identity, while dark text remains legible for someone browsing at a gym or on a phone. Serif headings separate the editorial sections from practical, sans-serif booking fields. The user interviews in D1 show that both laptop and phone use matter.
 
 ## Layout at phone and laptop width
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write one row per main page: how it is laid out at each width. The starter's checks
-look at both widths.
-
-**Example:** On a phone, the events are one column of cards and the filters open from a button. On a
-laptop, the cards are three in a row and the filters stay visible on the left.
-
-</td></tr></table>
-
 | Page | On a phone (390 px wide) | On a laptop (1100 px wide) |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Home | Wrapped navigation, intro and primary link first; service overview and booking panel in one column. | Intro and visual side by side, three service columns and a booking panel beside membership information. |
+| Group classes | Single readable column, with clear linked class names and large action targets. The relaxation filter should stay visible when implemented. | A list of readable cards; the filter should be visible before the results. |
+| Class detail / booking | Class title, facts and explanation precede the booking controls, one time option per row on narrow devices. | Main description and booking form alongside the facts; two time options per row where space permits. |
+| About and Contact | Reading column, labels wrap above long values; navigation remains visible. | Wider reading column with contact labels next to the values. |
 
 ## The principles we applied
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Name three to five design principles, each with the place on your site where it shows.
-Four principles to start from:
-- **Visibility of system status** (Nielsen's first heuristic): the site shows what is happening.
-- **Error prevention** (also one of Nielsen's ten heuristics): the design stops the most common
-  mistake before a user makes it.
-- **Fitts's Law:** a large target close to the finger or the pointer is easy to hit.
-- **Signifiers:** a button looks like a button, and colour is never the only signal.
-
-The course's module on user experience teaches more: visual perception, the other heuristics of
-Nielsen's ten, and UX patterns with their trade-offs.
-
-**Example:** Visibility of system status: each event says how many seats are left. It shows on the
-events list and on each event's page.
-
-</td></tr></table>
-
 | Principle | What we did | Where it shows on our site |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Visual hierarchy and proximity | A single prominent class action, with related services grouped and distinct from the booking section. | Home page. |
+| Fitts's Law | Primary controls use a minimum 44–48 px height; slot labels occupy the whole card. Button text can wrap rather than causing horizontal scrolling. | Header navigation, class list, booking form. |
+| Signifiers | The selected menu item has an underline, background and aria-current; ordinary links are underlined and buttons are visually distinct. | Header, cards and throughout the site. |
+| Visibility of system status | Availability is written in words; the existing submit button announces that a request is saving. | Class detail and booking form. |
+| Error prevention and recovery | Full slots are disabled with a text label, errors use visible messages and focus moves to the error summary; the same request ID makes retries safe. | Existing booking form (keep this logic as Emiel completes the task). |
 
 ## Forms and feedback
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** For each form, write what the user sees in each of the seven states. Where a state
-cannot happen on a form, say so. Copy the two parts below for each further form. The states:
-- **Empty:** what is required and what is optional.
-- **Pending:** the request is on its way.
-- **Invalid:** an answer is missing or wrong.
-- **Full:** a rule refused the request, for example because the last seat was taken.
-- **Failed:** the request did not get through, or no answer came back.
-- **Repeated:** the same request was sent twice.
-- **Saved:** the confirmation, which says honestly what happened.
-
-**Example:** Full: the last seat was taken while the user was typing. The message says that the
-event is full, the event now shows "Full", and the name and e-mail address stay in the form.
-
-</td></tr></table>
-
-**Form:** TODO: the name of the form, and the page it is on
+**Form:** Group class booking on a class detail page. The current starter implementation has the following states from code inspection. The live site currently has no bookable classes, so an end-to-end test remains necessary.
 
 | State | What the user sees |
 | --- | --- |
-| Empty | TODO: |
-| Pending | TODO: |
-| Invalid | TODO: |
-| Full | TODO: |
-| Failed | TODO: |
-| Repeated | TODO: |
-| Saved | TODO: |
+| Empty | Choose a time, name and e-mail are required; the current template also shows an optional note. Agree with Emiel whether the note is removed to meet R13. |
+| Pending | “Saving your booking…”; submission is disabled and a screen-reader status announces the same. |
+| Invalid | A summary and individual field errors say what to correct; the form returns typed values. |
+| Full | A full slot is disabled and says Full; a slot that fills while the user is typing returns a refusal rather than pretending the booking is saved. |
+| Failed | A failed send says Not saved; a lost connection says Not confirmed and explains that retrying will not create two bookings. |
+| Repeated | The same request ID prevents another booking from being created if the request is repeated. |
+| Saved | The server opens an honest booking confirmation; verify that class, day and time are included when the task is ready (R1). |
+
+**Form:** Relaxation filter on Group classes (informational task, planned by Kobe).
+
+| State | What the user sees |
+| --- | --- |
+| Empty | All classes shown; filter selection optional. |
+| Pending | The page loads the filtered list when the user applies the filter. |
+| Invalid | Unknown filter should return all classes or an intelligible error. |
+| Full | Not applicable; filter is read-only. |
+| Failed | An understandable failure message and a way to retry should be provided. |
+| Repeated | Reapplying the same filter shows the same results, without saving a booking. |
+| Saved | Not applicable as a save; results and count are the feedback, and the user can clear the filter. |
+
+The filter states above are design requirements, not verified implementation. Coordinate with Kobe and update after the informational task is built.
 
 ## What makes it our own
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Say what differs from the starter beyond its colours: layout, fonts, images, words.
-For a choice you kept from the starter, say why it fits your users.
-
-**Example:** Every event card starts with its date in large type, because users look for a day
-first. We kept the starter's form layout, because most of our users reserve on a phone.
-
-</td></tr></table>
-
-- **What differs from the starter:** TODO: layout, fonts, images, words
-- **What we kept from the starter, and why it fits our users:** TODO:
+- **What differs from the starter:** A forest-and-cream identity with muted accents, serif display typography, softer card corners instead of thick coloured offsets, a VITALIS wordmark, service overview, and a class-focused home with a clear primary action. Legacy cycling text is excluded from the home fallback. The generated studio image is intended to replace cycling imagery when uploaded by a CMS editor.
+- **What we kept from the starter, and why it fits our users:** Semantic headings, real links and buttons, visible keyboard focus, skip link, wrapping navigation, labels and native radio buttons. The booking code stays with the transactional task owner. These choices support the phone and laptop users described in D1.
+- **Verification before merge:** Compare preview at 390 px and 1100 px; also run R11 at 360 px, R10 keyboard-only and R12 contrast. Check both tasks when real example class records and filter exist. Record actual results with Jaro in D6 and update this rationale; do not mark unperformed tests as passed. No personal data in test bookings.
