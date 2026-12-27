@@ -16,7 +16,7 @@ Written by: Jaro
 
 | # | Behaviour (what you saw) | Interpretation (what you think it means) | Uncertainty (what you are not sure of) |
 | --- | --- | --- | --- |
-| 1 | She went straight to Group classes and booked the class without help, in less than two minutes. | The way from the home page to a booking is clear. | We watched one person, who uses websites often. |
+| 1 | She went straight to Group classes and booked the class without help, in less than two minutes. | The way from the home page to a booking is clear. | We watched only one person. |
 | 2 | On the Group classes page she had to scroll a long way to reach Morning Yoga, which was the last class in the list. | The list showed the newest class first, not the class that comes first in the week, so the class on Monday was at the bottom. | Whether people looking for another class would scroll as far; the list holds six classes now and will grow. |
 
 ## What we changed, and the retest
