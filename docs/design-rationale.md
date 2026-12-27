@@ -1,6 +1,6 @@
 # Design rationale
 
-Written by: Maxim Cornelis (design and accessibility), with AI assistance; booking and filter details to be confirmed with Emiel and Kobe.
+Written by: Maxim Cornelis (design and accessibility), with AI assistance; the relaxation filter states by Kobe (informational task); booking details to be confirmed with Emiel.
 
 ## Sketches
 
@@ -108,19 +108,19 @@ The ratios were calculated from the exact CSS sRGB hex values using the WCAG lin
 | Repeated | The same request ID prevents another booking from being created if the request is repeated. |
 | Saved | The server opens an honest booking confirmation; verify that class, day and time are included when the task is ready (R1). |
 
-**Form:** Relaxation filter on Group classes (informational task, planned by Kobe).
+**Form:** Relaxation filter on Group classes (informational task, written by Kobe).
 
 | State | What the user sees |
 | --- | --- |
-| Empty | All classes shown; filter selection optional. |
-| Pending | The page loads the filtered list when the user applies the filter. |
-| Invalid | Unknown filter should return all classes or an intelligible error. |
-| Full | Not applicable; filter is read-only. |
-| Failed | An understandable failure message and a way to retry should be provided. |
-| Repeated | Reapplying the same filter shows the same results, without saving a booking. |
-| Saved | Not applicable as a save; results and count are the feedback, and the user can clear the filter. |
+| Empty | Above the list, two choices: **All classes** (selected at first) and **Relaxation**. Every group class is shown. Nothing is required. |
+| Pending | The filter is a link: the browser loads the filtered page, as with any link. Nothing is saved, so there is no "saving" message. |
+| Invalid | Not possible to choose a wrong value on the page. An unknown value typed in the address (for example `?category=xyz`) shows all classes, with **All classes** selected. |
+| Full | Not applicable: the filter does not book anything, so nothing can be full. |
+| Failed | If the page cannot load, the browser shows its own error, and the user can reload. If no class is marked as relaxing, the page says: "No relaxing classes right now. Show all classes." with a link back. |
+| Repeated | Choosing **Relaxation** twice shows the same list. Nothing is saved or sent twice. |
+| Saved | Not applicable: nothing is saved. The feedback is the list itself: **Relaxation** is marked as selected, and only the relaxing classes are shown. The address keeps the filter, so the user can share or bookmark it. |
 
-The filter states above are design requirements, not verified implementation. Coordinate with Kobe and update after the informational task is built.
+The filter is planned, not built yet. Kobe tests these states once it is built, and updates this table.
 
 ## What makes it our own
 
@@ -166,4 +166,3 @@ AI-assisted checks in Chrome on the registered production site:
 | Contrast (partial R12) | The existing CSS-token ratios above remain the design evidence; the real booking page and filter states still require checks when available. |
 
 **Release follow-up:** Coordinate the image and old page copy with the CMS editor (Kobe/Eric), and the booking and filter with Emiel/Kobe. When real example classes, time slots and filtering are available, repeat R10–R12 for both tasks; Jaro can record the actual usability-test findings and the retest in D6. This is a partial design/accessibility verification, not a completed release check or a human usability test. No production data was created or changed during testing.
-
