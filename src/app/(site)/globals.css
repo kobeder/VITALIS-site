@@ -39,27 +39,27 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Colour: the course palette */
-  --color-ink: #001c54;
-  --color-ink-soft: #46597a;
-  --color-canvas: #ffffff;
-  --color-line: #cdd5e4;
-  --color-link: #0d51d7;
-  --color-focus: #0d51d7;
-  --color-blue-tint: #eaf0fd;
+  /* VITALIS: forest ink, cream canvas and muted natural accents. */
+  --color-ink: #20382E;
+  --color-ink-soft: #465B50;
+  --color-canvas: #F9F7F1;
+  --color-line: #A9B6AA;
+  --color-link: #285940;
+  --color-focus: #285940;
+  --color-blue-tint: #E5EDE5;
 
-  --color-mint: #33dfc8;
-  --color-mint-tint: #b5ebe4;
-  --color-mint-wash: #e4fbf8;
-  --color-purple: #705bfe;
-  --color-purple-tint: #ccc2ff;
-  --color-purple-wash: #f1eeff;
-  --color-coral: #ff6868;
-  --color-coral-tint: #ffb5b5;
-  --color-coral-wash: #fff0f0;
-  --color-yellow: #ffcf11;
-  --color-yellow-tint: #ffeeac;
-  --color-yellow-wash: #fff9df;
+  --color-mint: #9BB7A1;
+  --color-mint-tint: #DCE9DB;
+  --color-mint-wash: #EDF3EA;
+  --color-purple: #A9B1C3;
+  --color-purple-tint: #E1E5EF;
+  --color-purple-wash: #F1F3F8;
+  --color-coral: #C08371;
+  --color-coral-tint: #F2DED6;
+  --color-coral-wash: #FAEEE9;
+  --color-yellow: #D0B574;
+  --color-yellow-tint: #F2E6C7;
+  --color-yellow-wash: #FAF3E2;
 
   /* The site's signature colour: offsets behind framed items, the marker on the current page. */
   --color-brand: var(--color-mint);
@@ -75,7 +75,7 @@
   --color-info-wash: var(--color-blue-tint);
 
   /* Type: next/font (in layout.tsx) puts the font's real name in --font-hanken-grotesk. */
-  --font-heading: var(--font-hanken-grotesk), system-ui, sans-serif;
+  --font-heading: Georgia, 'Times New Roman', serif;
   --font-body: var(--font-hanken-grotesk), system-ui, sans-serif;
   --font-sans: var(--font-body);
 
@@ -104,11 +104,11 @@
   --spacing-gutter: clamp(1rem, 4vw, 3rem);
 
   /* Shape */
-  --radius-control: 0.625rem;
-  --radius-frame: 0.875rem;
+  --radius-control: 0.875rem;
+  --radius-frame: 1.25rem;
   --radius-panel: 1.5rem;
-  --frame-width: 2px;
-  --offset-size: 6px;
+  --frame-width: 1px;
+  --offset-size: 0px;
 
   /* Focus */
   --focus-width: 3px;
@@ -142,10 +142,10 @@
 
 /* A framed item: a thin navy frame, rounded corners and a solid offset (offset-mint, offset-purple...). */
 @utility framed {
-  border: var(--frame-width) solid var(--color-ink);
+  border: var(--frame-width) solid var(--color-line);
   border-radius: var(--radius-frame);
   background-color: var(--color-canvas);
-  box-shadow: var(--offset-size) var(--offset-size) 0 0 var(--offset-color, var(--color-brand));
+  box-shadow: 0 5px 20px color-mix(in srgb, var(--color-ink) 8%, transparent);
 }
 
 /* The colour of a framed item's offset: offset-mint, offset-purple, offset-coral, offset-yellow... */
@@ -171,13 +171,13 @@
   h3,
   h4 {
     font-family: var(--font-heading);
-    font-weight: 850;
+    font-weight: 700;
     letter-spacing: -0.015em;
     text-wrap: balance;
   }
 
   h1 {
-    font-weight: 900;
+    font-weight: 700;
   }
 
   /* Links are blue AND underlined: colour alone is not enough for everyone to spot a link. */
@@ -253,4 +253,14 @@
   & li {
     max-width: var(--container-reading);
   }
+}
+
+/* VITALIS shared public styles. Keep the booking controls native and visible. */
+@layer components {
+  .vitalis-wordmark { font-family: var(--font-body); font-weight: 800; letter-spacing: .18em; }
+  .vitalis-hero { background: var(--color-mint-wash); border: 1px solid var(--color-line); }
+  .vitalis-service { border-top: 2px solid var(--color-brand); padding-block: 1.25rem; }
+  [data-slot="button"][data-variant="primary"] { box-shadow: none; }
+  [data-slot="button"] { white-space: normal; text-align: center; }
+  nav[aria-label="Main"] a[aria-current] { background: var(--color-mint-tint); box-shadow: none; text-decoration: underline; text-underline-offset: .3em; }
 }

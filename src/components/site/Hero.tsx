@@ -8,7 +8,7 @@ import Image from 'next/image'
 import type { ReactNode } from 'react'
 
 // W4: put your own name in this tagline
-const TAGLINE = 'Train. Recover. Recharge. · a site by team 8'
+const TAGLINE = 'Train. Recover. Recharge.'
 
 type HeroProps = {
   title: string
@@ -19,16 +19,16 @@ type HeroProps = {
 
 export function Hero({ title, text, actions, image }: HeroProps) {
   return (
-    <section className="grid items-center gap-block rounded-panel bg-mint-wash p-6 sm:p-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:p-14">
+    <section className="vitalis-hero grid items-center gap-block overflow-hidden rounded-panel p-6 sm:p-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-10 lg:p-10">
       <div className="grid gap-5">
         <p className="text-sm font-bold tracking-[0.08em] text-ink-soft uppercase">{TAGLINE}</p>
         <h1 className="text-4xl">{title}</h1>
         {text && <p className="max-w-[46ch] text-lg">{text}</p>}
         {actions && <div className="mt-2 flex flex-wrap gap-3">{actions}</div>}
       </div>
-      {image && (
+      {image ? (
         // The frame and its solid offset are the course's look for a featured picture.
-        <div className="framed relative aspect-[4/3] overflow-hidden offset-purple [--offset-size:10px]">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-frame">
           <Image
             src={image.src}
             alt={image.alt}
@@ -37,6 +37,12 @@ export function Hero({ title, text, actions, image }: HeroProps) {
             sizes="(min-width: 1024px) 34rem, 100vw"
             className="object-cover"
           />
+        </div>
+      ) : (
+        <div className="grid content-center gap-3 rounded-frame border border-line bg-canvas p-7 sm:p-10" aria-label="Our approach">
+          <p className="font-heading text-3xl">Move well.</p>
+          <p className="font-heading text-3xl">Feel better.</p>
+          <p className="font-heading text-3xl">Find balance.</p>
         </div>
       )}
     </section>
