@@ -9,7 +9,6 @@ import config from '@/payload.config'
 
 export const dynamic = 'force-dynamic'
 
-const LEGACY = /campus cycle|bicycl|workshop|repair|spanner/i
 const services = [
   { title: 'Fitness', text: 'Strength, cardio and free weights for your own pace and goals.' },
   { title: 'Group classes', text: 'From yoga and pilates to spinning and HIIT. Find a class that fits your day.' },
@@ -22,9 +21,9 @@ export default async function HomePage() {
   const picture = (await payload.find({ collection: 'media', where: { filename: { contains: 'vitalis-studio' } }, limit: 1 })).docs[0]
   const clinic = (await payload.find({ collection: 'clinics', sort: '-createdAt', depth: 0, limit: 1 })).docs[0]
   const facts = await payload.findGlobal({ slug: 'site-facts', depth: 0 })
-  const title = home?.title && !LEGACY.test(home.title) ? home.title : SITE_NAME
-  const intro = home?.intro && !LEGACY.test(home.intro) ? home.intro : 'Make time for movement, strength and recovery. Find your group class at VITALIS, a fitness and wellness club.'
-  const pricing = facts.pricingRule && !LEGACY.test(facts.pricingRule) ? facts.pricingRule : CAMPUS_CYCLE.pricingRule
+  const title = home?.title || SITE_NAME
+  const intro = home?.intro || 'Make time for movement, strength and recovery. Find your group class at VITALIS, a fitness and wellness club.'
+  const pricing = facts.pricingRule || CAMPUS_CYCLE.pricingRule
 
   return (
     <div className="grid gap-section pt-6 sm:pt-10">
