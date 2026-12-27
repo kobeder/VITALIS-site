@@ -16,6 +16,8 @@ protect them:
 | `src/components/site/BookingSubmitButton.tsx`, `src/components/site/BookingProblem.tsx` | The form's button ("Saving your booking…" while it is sent), and the box that says what went wrong when it was not saved |
 | `src/tasks/book-slot/typedValues.ts` | What the user typed, read from the form when no answer came back, so nothing is lost |
 | `src/components/site/SlotPicker.tsx` | "Choose a time": one radio button per slot, with "2 places left", "1 place left" or "Full" |
+| `src/tasks/book-slot/upcomingSlots.ts` | The time slots that have not started yet, with the places left in each. The class's page and the list of classes both use it |
+| `src/components/site/PlacesLeft.tsx` | The next times and their places left on each card of the list of classes |
 | `src/tasks/book-slot/saveBooking.ts` | The server function the form calls. It opens the confirmation page when the booking is saved |
 | `src/tasks/book-slot/createBooking.ts` | The checks and the save, in order (see below). Only the fields it names are saved |
 | `src/tasks/book-slot/capacity.ts` | The places rule: no booking in a full slot, also when an editor moves a booking in /admin |

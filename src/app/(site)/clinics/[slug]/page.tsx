@@ -14,9 +14,10 @@ import { BookingForm } from '@/components/site/BookingForm'
 import { Notice } from '@/components/site/Notice'
 import { PageTitle } from '@/components/site/PageTitle'
 import { ParentLink } from '@/components/site/ParentLink'
-import { formatSlotTime, formatWhen, imageFrom } from '@/lib/format'
+import { formatWhen, imageFrom } from '@/lib/format'
 import { membersAreaOn, signedInMember } from '@/lib/membersArea'
 import config from '@/payload.config'
+import { upcomingSlots } from '@/tasks/book-slot/upcomingSlots'
 
 export const dynamic = 'force-dynamic'
 
@@ -45,39 +46,10 @@ export default async function ClinicPage({ params }: Props) {
   if (!clinic) notFound()
   const payload = await getPayload({ config })
 
-  // The clinic's time slots that have not started yet, earliest first. At most the next 100: the
-  // later ones appear here as the earlier ones pass.
-  const upcoming = await payload.find({
-    collection: 'timeSlots',
-    where: { clinic: { equals: clinic.id }, startsAt: { greater_than: new Date().toISOString() } },
-    sort: 'startsAt',
-    depth: 0,
-    limit: 100,
-    joins: false,
-  })
-  // The bookings of those slots, in one question to the database. Bookings are private, so this
-  // server code reads them with overrideAccess: true, and `select` fetches only which slot each one is
-  // for: never a name or an e-mail address. (No slots: nothing to ask.)
-  const booked = upcoming.docs.length === 0 ? { docs: [] } : await payload.find({
-    collection: 'bookings',
-    where: { timeSlot: { in: upcoming.docs.map((slot) => slot.id) } },
-    select: { timeSlot: true },
-    depth: 0,
-    pagination: false,
-    overrideAccess: true,
-  })
-  // How many bookings each slot has: slot id -> number of bookings.
-  const taken = new Map<number, number>()
-  for (const booking of booked.docs) {
-    const slotId = booking.timeSlot as number
-    taken.set(slotId, (taken.get(slotId) ?? 0) + 1)
-  }
-  // For each slot: its time in words and how many places are left.
-  const slots = upcoming.docs.map((slot) => ({
-    id: slot.id,
-    label: formatSlotTime(slot.startsAt),
-    placesLeft: Math.max(0, slot.places - (taken.get(slot.id) ?? 0)),
-  }))
+  // The class's time slots that have not started yet, earliest first, with the places left in each
+  // (src/tasks/book-slot/upcomingSlots.ts). At most the next 100: the later ones appear here as the
+  // earlier ones pass.
+  const slots = ((await upcomingSlots(payload, [clinic.id])).get(clinic.id) ?? []).slice(0, 100)
   const allFull = slots.length > 0 && slots.every((slot) => slot.placesLeft === 0)
 
   const picture = (await payload.find({ collection: 'media', where: { filename: { contains: CLINIC_IMAGE } }, limit: 1 })).docs[0]
