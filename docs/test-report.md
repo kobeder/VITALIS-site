@@ -35,13 +35,15 @@ Retest: planned before the final hand-in, with a second person outside the team,
 
 ## The release check
 
-- **Device and browser:** Not run yet: the release check comes before the final hand-in.
-- **What we found with the keyboard only, and at phone width:** Not run yet.
-- **Our decision:** Not run yet.
+- **Device and browser:** Chrome on a Windows laptop, on the live site, 27 December 2026. For phone width we opened the pages in a frame 360 and 390 pixels wide; this is not a real phone.
+- **What we found with the keyboard only, and at phone width:** With the keyboard only, both tasks work. Tab reaches the filters "All classes" and "Relaxation", Enter applies the filter, and the page announces "Showing 2 relaxing classes." On a class page, Tab reaches the time slots, the arrow keys choose a time, and Tab reaches the name, the e-mail address, the note and "Book this slot". Every selected element has a visible outline. When we sent the form with an empty name and the e-mail address "lien@", nothing was saved, the focus moved to the list of errors, each wrong field said what to correct, and what we had typed stayed. The hidden anti-spam field is skipped by Tab. At 360 and 390 pixels no page scrolls sideways, and the filter buttons (47 pixels high), the time slots (82) and "Book this slot" (54) are easy to tap. The links in the top menu are 22 pixels high, a little under the 24 pixels WCAG asks for small targets, but they have space around them.
+- **Our decision:** Release. Both user tasks, booking a class and finding a relaxing class, work with the keyboard only and at phone width. Requirements R6 to R9 are not built yet (see the requirements); they do not block the two tasks.
 
 ## Not tested yet
 
 | Not tested | What could go wrong because of it |
 | --- | --- |
-| Task 2, finding the group classes that help you relax | The relaxation filter is not built yet; users may not find a calm class. We test it before the final hand-in. |
-| A screen reader, and booking with the keyboard only | A user who relies on a screen reader or a keyboard may not be able to choose a time slot or hear that a class is full. |
+| Task 2, finding a relaxing class, with a user outside the team | We checked that the filter works, but nobody outside the team has tried it. A user may not notice the filter or may not know what "Relaxation" holds. |
+| The retest of task 1 with a second person | We do not know yet whether the new order of the list (#9) removes the long scroll for other people. |
+| A screen reader | A user who relies on a screen reader may not hear which time slot is chosen or that a class is full. |
+| A real phone for the release check | We used a narrow frame in Chrome on a laptop; a real phone may show the keyboard over the form or zoom differently. |
