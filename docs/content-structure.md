@@ -2,7 +2,7 @@ For teams; a learner working alone can delete this file.
 
 # Content and structure
 
-Written by: Eric
+Written by: Eric, with Kobe (task 2) and Emiel (task 1)
 
 What content VITALIS holds and how it is organised. Everyone who adds a page or a field reads this document so the site keeps one consistent structure. It aligns with `docs/brief.md` (D1), `docs/requirements.md` (D2: R1–R14), and our team concept (`VITALIS – Fitness, Wellness & Recovery`).
 
@@ -16,8 +16,8 @@ The collection our transactional task saves into is configured in `src/course-ch
 | Bookable class sessions (`timeSlots`): day, start time (Brussels time), total places, places left | When does the class run, and is there still a place left? | Club timetable (12 Jan 2027 test slots added in `/admin`), R1/R2 in `docs/requirements.md` | Content model and data (in `/admin`) | Group classes (`/clinics`), class detail (`/clinics/<slug>`) | written |
 | Class bookings (`bookings`): time slot, user name, e-mail address, optional note | Is my place saved, and how many people are coming to this class? | Booking form live (made-up test data only), R1–R4/R13 | Transactional task & front-desk editors (in `/admin`) | Class detail (`/clinics/<slug>`), Confirmation (`/clinics/<slug>/booked`), `/admin` | written |
 | Trainers (`trainers`): name, specialties, short biography, photo, classes taught | Who teaches each class, and what other classes does this trainer teach? | Fictional club roster (4 trainers added in `/admin`), R6/R7 | Content model and data (in `/admin`) | Trainers (`/trainers`), class detail (`/clinics/<slug>`) | written |
-| Fitness & wellness facilities (`facilities`): name, area (fitness / wellness / studio), description, photo | What machines, saunas, pools, or studios does VITALIS offer? | `VITALIS_Concept.pdf` (5 facilities added in `/admin`) | Design and accessibility (in `/admin`) | Fitness (`/fitness`), Wellness (`/wellness`) | written |
-| Wellness treatments (`treatments`): name, category (massage, facial, body, ritual), duration in minutes, price, description | What massages and recovery treatments are available on site? | `VITALIS_Concept.pdf` (4 treatments added in `/admin`, informational only in v1) | Informational task (in `/admin`) | Treatments (`/treatments`) | written |
+| Fitness & wellness facilities (`facilities`): name, area (fitness / wellness / studio), description, photo | What machines, saunas, pools, or studios does VITALIS offer? | `VITALIS_Concept.pdf` (5 facilities added in `/admin`) | Design and accessibility (in `/admin`) | Facilities (`/facilities`) | written |
+| Wellness treatments (`treatments`): name, category (massage, facial, body, ritual), duration in minutes, price, description | What massages and recovery treatments are available on site? | `VITALIS_Concept.pdf` (4 treatments added in `/admin`, informational only in v1) | Informational task (in `/admin`) | Facilities (`/facilities`) | written |
 | Memberships (`memberships`): name (Basic, Premium, All-in), monthly price, whether group classes are included, summary | What does each membership include, and which ones cover group classes? | `VITALIS_Concept.pdf`, R6, `SiteFacts` pricing rule (3 tiers added in `/admin`) | Content model and data (in `/admin`) | Memberships (`/memberships`), class detail (`/clinics/<slug>`) | written |
 | Club contact details & location (`SiteFacts` global): full street address, e-mail address, pricing rule, map pin | Where is VITALIS so I can type the address into my GPS, and how do I reach them? | `docs/brief.md` (`Kortrijksesteenweg 100, 9000 Gent`), R8 | Releases and repository (in `/admin`) | Contact (`/contact`), Footer | written |
 | Privacy notice (`pages`: `privacy`): what data bookings store, why, who sees it, how long it is kept | What happens to my name and e-mail address when I book? | `src/seed/seed.ts` and R13 | Research and testing (in `/admin`) | Privacy (`/privacy`) | written |
@@ -52,18 +52,18 @@ This model defines **six topic collections** (`activities`, `trainers`, `treatme
 
 ## Sitemap
 
-VITALIS stays within the 6–9 page limit (9 main pages, counting detail views once each).
+VITALIS has **exactly 9 main pages** (within the 6–9 page limit). Fitness, Wellness, and Treatments are merged into one **Facilities** page (`/facilities`), while `About` (`/about`) and `Trainer detail` (`/trainers/<slug>`) each count as their own page.
 
 | Page | Address | Its job | Leads to |
 | --- | --- | --- | --- |
-| Home | `/` | Introduces VITALIS ("Train. Recover. Recharge."), highlights group classes and wellness, and links directly to booking and relaxation classes | Group classes, Fitness, Wellness, Treatments, Trainers, Memberships, About, Contact |
-| Fitness | `/fitness` | Presents strength machines, cardio zone, and free weights from `facilities` (`area = fitness`) | Group classes, Memberships, Contact |
-| Group classes | `/clinics` *(target `/classes` after rename PR)* | Lists all group classes with the **Relaxation** category filter (Task 2), duration, intensity, and places left | Each group class detail page (`/clinics/<slug>`) |
-| Group class detail & booking | `/clinics/<slug>` | Shows full class details (description, duration, intensity, audience, price/memberships, trainers) and the booking form with available time slots (Task 1) | Confirmation page (`/clinics/<slug>/booked`), Trainer pages (`/trainers/<slug>`), Memberships |
-| Wellness | `/wellness` | Presents saunas, steam bath, jacuzzi, pool, and relaxation room from `facilities` (`area = wellness`) | Treatments, Memberships |
-| Treatments | `/treatments` | Informational overview of massages, facial, body, and ritual treatments with duration and price (not bookable online in v1) | Wellness, Contact |
-| Trainers | `/trainers` *(and `/trainers/<slug>`)* | Lists all trainers with specialties and links to the classes each trainer teaches (reverse side of the many-to-many relation, R7) | Each group class detail page (`/clinics/<slug>`) |
+| Home | `/` | Introduces VITALIS ("Train. Recover. Recharge."), highlights group classes and wellness, and links directly to booking and relaxation classes | Group classes, Facilities, Trainers, Memberships, About, Contact |
+| Group classes | `/clinics` | Lists all group classes with the **Relaxation** category filter (Task 2), duration, intensity, and places left | Each group class detail page (`/clinics/<slug>`) |
+| Group class detail & booking | `/clinics/<slug>` | Shows full class details (description, duration, intensity, audience, price/memberships, trainers) and the booking form with available time slots (Task 1) | Confirmation page (`/clinics/<slug>/booked`), Trainer detail pages (`/trainers/<slug>`), Memberships |
+| Facilities | `/facilities` | Combines Fitness (strength & cardio), Wellness (saunas, pool, jacuzzi), and Treatments (massages & rituals; informational only in v1) | Group classes, Memberships, Contact |
+| Trainers | `/trainers` | Lists all trainers with photos and specialties | Trainer detail pages (`/trainers/<slug>`) |
+| Trainer detail | `/trainers/<slug>` | Shows one trainer's biography, specialties, and every group class that trainer teaches (reverse side of the many-to-many relation, R7) | Each group class detail page (`/clinics/<slug>`), Trainers |
 | Memberships | `/memberships` | Compares Basic, Premium, and All-in formulas and shows which memberships include group classes | Group classes, Contact |
+| About | `/about` | Tells the story of VITALIS and credits the images used on the site | Contact, Group classes |
 | Contact | `/contact` | Shows the full copyable club address (`Kortrijksesteenweg 100, 9000 Gent`), e-mail address, and map (R8) | Home, About |
 
 | Page that does not count | Address |
@@ -74,8 +74,8 @@ VITALIS stays within the 6–9 page limit (9 main pages, counting detail views o
 
 ## Navigation labels
 
-- **The words in our main menu:** `Home`, `Fitness`, `Group classes`, `Wellness`, `Treatments`, `Trainers`, `Memberships`, `About`, `Contact` (or grouped in the top bar with secondary links in the footer so the header stays compact on phone widths).
-- **Why users will understand these words:** They match the exact vocabulary in `VITALIS_Concept.pdf` and `docs/brief.md`. Users immediately recognise **"Group classes"** as the bookable timetable (instead of the starter's "Clinics"), **"Wellness"** and **"Treatments"** clearly separate facilities from massages, and **"Contact"** is where gym visitors expect the address and map.
+- **The words in our main menu:** Target menu matching the final sitemap: `Home`, `Group classes`, `Facilities`, `Trainers`, `Memberships`, `About`, `Contact` (currently live on the site: `Home`, `Group classes`, `About`, `Contact`, with `Facilities`, `Trainers`, and `Memberships` added once those pages are built).
+- **Why users will understand these words:** They match the vocabulary in `VITALIS_Concept.pdf` and `docs/brief.md`. Users immediately recognise **"Group classes"** as the bookable timetable, **"Facilities"** groups fitness machines, wellness zones, and treatments under one clear item to keep the menu compact and stay within 9 pages, and **"Contact"** is where gym visitors expect the address and map.
 
 ## Each user task, step by step
 
@@ -84,9 +84,9 @@ VITALIS stays within the 6–9 page limit (9 main pages, counting detail views o
 1. On the **Home** page (`/`), the user selects **Group classes** in the main menu.
 2. The **Group classes** page (`/clinics`) lists the available classes with their schedule, summary, and how many places are left. The user opens a class that still has places left (for example, a yoga class) by clicking its card or **Book a time slot**.
 3. The class detail page (`/clinics/<slug>`) shows the description, duration, intensity, target audience, trainers, available time slots with remaining places, and the booking form.
-4. The user selects a time slot that still has places left, fills in a made-up **Name** and valid **E-mail address** (and an optional note), and clicks the submit button to confirm the booking.
+4. The user selects a time slot that still has places left, fills in **Your name** and **Your e-mail address** (made-up test details, plus an optional note), and clicks **Book this slot**.
 5. If any required field is empty, the e-mail address is invalid, or the slot is full, the booking is not saved, an inline message explains what to fix, and the user's typed values stay in the form (R2, R3).
-6. When valid and space is available, the user lands on the confirmation page (`/clinics/<slug>/booked`) showing the class name, day, time, and the notice: *"Your booking is saved. This is a practice project: use made-up details; no one will contact you."* The booking is stored in `/admin` under **Bookings** (R1, R4).
+6. **Outcome:** When valid and space is available, the user lands on the confirmation page (`/clinics/<slug>/booked`) showing the class name, day, time, and the notice: *"Your booking is saved. This is a practice project: use made-up details; no one will contact you."* The booking is stored in `/admin` under **Bookings** (R1, R4).
 
 **Task 2:** Find the group classes that help you relax (informational, R5–R7, R10–R11)
 
