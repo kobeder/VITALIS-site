@@ -90,8 +90,11 @@ VITALIS has **exactly 9 main pages** (within the 6–9 page limit). Fitness, Wel
 
 **Task 2:** Find the group classes that help you relax (informational, R5–R7, R10–R11)
 
-1. On the **Home** page (`/`), the user selects **Group classes** in the main menu.
-2. On the **Group classes** page (`/clinics`), all group classes are shown. The user activates the **Relaxation** filter.
-3. The list updates to show only classes in the `relaxation` category (such as Yoga and Pilates), hiding high-intensity classes such as HIIT or Spinning.
-4. The user opens a relaxing class to inspect its description, duration in minutes, intensity, target audience, drop-in price or included memberships, and the trainers who teach it (with links to each trainer's page under **Trainers**).
-5. When the user removes the **Relaxation** filter (or selects **All classes**), every group class is displayed again.
+1. On the **Home** page (`/`), the user chooses **Group classes** in the menu.
+2. The **Group classes** page (`/clinics`) shows every group class. The user chooses the filter **Relaxation**.
+3. The list now shows only the relaxing classes, such as Yoga and Pilates, each with its duration in minutes and its intensity. Classes such as HIIT and Spinning are hidden.
+4. The user opens one of these classes by clicking its name. The class page shows what the class is, its duration, its intensity, who it is meant for, its drop-in price or the memberships that include it, and the trainers who teach it.
+5. The user clicks a trainer's name. The trainer's page lists every class that trainer teaches, with a link back to each class.
+6. Back on **Group classes**, the user chooses **All classes**: every group class is shown again.
+
+**Outcome:** the user knows which classes are relaxing, how long and how intense each one is, and who teaches it.
