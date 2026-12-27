@@ -31,7 +31,7 @@ Written by: Jaro
 - **What we changed:** The Group classes page now lists the classes by their next time slot, soonest first.
 - **Pull request:** #9
 
-Retest: planned before the final hand-in, with a second person outside the team, doing the same task.
+Retest: on 27 December 2026 a second person outside the team (a family member, who had never seen the site) did the same task on the live site, on a laptop with Chrome. Morning Yoga was at the top of the list, so he did not need to scroll, and he booked without help in one to two minutes. This retest was on a laptop, not on a phone like the first test.
 
 ## The release check
 
@@ -44,6 +44,6 @@ Retest: planned before the final hand-in, with a second person outside the team,
 | Not tested | What could go wrong because of it |
 | --- | --- |
 | Task 2, finding a relaxing class, with a user outside the team | We checked that the filter works, but nobody outside the team has tried it. A user may not notice the filter or may not know what "Relaxation" holds. |
-| The retest of task 1 with a second person | We do not know yet whether the new order of the list (#9) removes the long scroll for other people. |
+| Task 1 on a phone after the fix | The retest was on a laptop. On a phone the list is longer, but Morning Yoga now comes first; we have not seen a user book on a phone since the fix. |
 | A screen reader | A user who relies on a screen reader may not hear which time slot is chosen or that a class is full. |
 | A real phone for the release check | We used a narrow frame in Chrome on a laptop; a real phone may show the keyboard over the form or zoom differently. |
