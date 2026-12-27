@@ -148,4 +148,22 @@ Screenshots of the home preview at the two requested widths, showing the visible
 
 - [Both actual screenshots in PR #6](https://github.com/kobeder/VITALIS-site/pull/6#issue-7294880200) (390 px and 1100 px).
 
-Outstanding team checks: Emiel and Kobe need to make the transactional and informational tasks available; then test both tasks with only the keyboard, check every form label and state and document actual outcomes with Jaro in D6. The CMS image replacement and review/merge are still pending. No booking or production data was changed.
+Outstanding team checks after the preview: Emiel and Kobe need to make the transactional and informational tasks available; then test both tasks with only the keyboard, check every form label and state and document actual outcomes with Jaro in D6. No booking or production data was changed.
+
+## Production verification — 27 December 2026
+
+[PR #6](https://github.com/kobeder/VITALIS-site/pull/6) was merged into main (commit `4d9517d`). GitHub reports a successful Vercel deployment for that commit. The team's [registered live site](https://vitalis-site-teal.vercel.app/) displays the new VITALIS home, navigation and team-code footer.
+
+AI-assisted checks in Chrome on the registered production site:
+
+| Check | Result |
+| --- | --- |
+| Home and Group classes, responsive widths | At 360, 390 and 1100 px the document's scroll width equalled the client width (345, 375 and 1085 px respectively, accounting for the vertical scrollbar). Neither page needed sideways scrolling. The home class links were 55 and 48 px high. |
+| Heading hierarchy | Home has one H1, section H2s and nested service H3s; Group classes has one H1. |
+| Keyboard focus (partial R10) | Tab reached the skip link, VITALIS wordmark, four navigation links and both Home class links; all eight had a solid 3 px dark-green outline. Enter on View group classes opened the class list. |
+| Availability and labels | The class list says Not open yet. Neither page has a booking form or relaxation filter, so their full keyboard-only flows, visible labels, errors and confirmation remain untested. |
+| Imagery and content | Group classes still shows the legacy bicycle-tools photograph with descriptive alt text. About and Contact still contain Campus Cycle copy. Privacy still describes an optional booking note. CMS editor login is needed to update the legacy content and image. |
+| Contrast (partial R12) | The existing CSS-token ratios above remain the design evidence; the real booking page and filter states still require checks when available. |
+
+**Release follow-up:** Coordinate the image and old page copy with the CMS editor (Kobe/Eric), and the booking and filter with Emiel/Kobe. When real example classes, time slots and filtering are available, repeat R10–R12 for both tasks; Jaro can record the actual usability-test findings and the retest in D6. This is a partial design/accessibility verification, not a completed release check or a human usability test. No production data was created or changed during testing.
+
