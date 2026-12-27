@@ -26,10 +26,16 @@ export const metadata: Metadata = {
 
 export default async function ClinicsPage() {
   const payload = await getPayload({ config })
-  // Newest first: the clinic added last is usually the one that is on now.
-  const clinics = (await payload.find({ collection: 'clinics', sort: '-createdAt', depth: 0, limit: 20 })).docs
+  // The 20 classes added last. The order users see is made below, from the time slots.
+  const newestClasses = (await payload.find({ collection: 'clinics', sort: '-createdAt', depth: 0, limit: 20 })).docs
   // The next times of every class on this page, with the places left in each.
-  const slots = await upcomingSlots(payload, clinics.map((clinic) => clinic.id))
+  const slots = await upcomingSlots(payload, newestClasses.map((clinic) => clinic.id))
+  // The class with the soonest time slot comes first, so users on a phone scroll less to the next
+  // class they can join. upcomingSlots reads the slots earliest first, so its classes are already in
+  // that order. Classes without an upcoming slot go last.
+  const soonestFirst = [...slots.keys()]
+  const position = (id: number) => (slots.has(id) ? soonestFirst.indexOf(id) : soonestFirst.length)
+  const clinics = [...newestClasses].sort((a, b) => position(a.id) - position(b.id))
   const picture = (await payload.find({ collection: 'media', where: { filename: { contains: CLINIC_IMAGE } }, limit: 1 })).docs[0]
 
   return (

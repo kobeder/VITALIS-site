@@ -79,6 +79,22 @@ describe('the list of group classes', () => {
     expect(text).toContain('And 2 more times')
   })
 
+  it('lists the class with the soonest time slot first, and classes without one last', async () => {
+    // Added in another order than their time slots, so the order they were added in cannot pass.
+    const yoga = await addClass('Yoga', 'yoga')
+    const spinning = await addClass('Spinning', 'spinning')
+    const hiit = await addClass('HIIT', 'hiit')
+    await addClass('Boxing', 'boxing')
+    await addSlot(spinning.id, 72, 5)
+    await addSlot(hiit.id, 48, 5)
+    await addSlot(yoga.id, 24, 5)
+    await addSlot(yoga.id, 96, 5)
+
+    const html = renderToString(await ClinicsPage())
+    const order = [...html.matchAll(/<h2.*?<\/h2>/g)].map(([heading]) => heading.replace(/<[^>]*>/g, ''))
+    expect(order).toEqual(['Yoga', 'HIIT', 'Spinning', 'Boxing'])
+  })
+
   it("never shows a booking's name or e-mail address", async () => {
     const yoga = await addClass('Yoga', 'yoga')
     const slot = await addSlot(yoga.id, 24, 3)
