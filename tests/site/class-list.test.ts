@@ -22,16 +22,19 @@ describe('the list of group classes', () => {
   // The other tests in this folder expect an empty database.
   afterEach(() => resetCollections(['bookings', 'timeSlots', 'clinics']))
 
-  const addClass = (name: string, slug: string) =>
-    p.create({ collection: 'clinics', data: { name, slug, day: 'Monday', startTime: '18:00', endTime: '19:00', summary: `About ${name}.` } })
+  const addClass = (name: string, slug: string, category?: 'relaxation' | 'cardio' | 'strength' | 'dance') =>
+    p.create({ collection: 'clinics', data: { name, slug, day: 'Monday', startTime: '18:00', endTime: '19:00', summary: `About ${name}.`, category } })
   const addSlot = (clinic: number, hoursFromNow: number, places: number) =>
     p.create({ collection: 'timeSlots', data: { clinic, startsAt: new Date(Date.now() + hoursFromNow * HOUR).toISOString(), places } })
   const book = (timeSlot: number) =>
     p.create({ collection: 'bookings', data: { timeSlot, name: 'Private Booker', email: 'private@vitalis.example' } })
 
+  // The page as the server renders it, with what the address holds after the "?".
+  const page = async (query: Record<string, string> = {}) => renderToString(await ClinicsPage({ searchParams: Promise.resolve(query) }))
+
   // The card of one class, as the text a user reads (React puts <!-- --> between pieces of text).
   async function card(slug: string): Promise<string> {
-    const html = renderToString(await ClinicsPage())
+    const html = await page()
     const found = html.split('<article').find((part) => part.includes(`href="/clinics/${slug}"`))
     if (!found) throw new Error(`No card for ${slug}`)
     return found.replace(/<!--.*?-->/g, '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ')
@@ -90,7 +93,7 @@ describe('the list of group classes', () => {
     await addSlot(yoga.id, 24, 5)
     await addSlot(yoga.id, 96, 5)
 
-    const html = renderToString(await ClinicsPage())
+    const html = await page()
     const order = [...html.matchAll(/<h2.*?<\/h2>/g)].map(([heading]) => heading.replace(/<[^>]*>/g, ''))
     expect(order).toEqual(['Yoga', 'HIIT', 'Spinning', 'Boxing'])
   })
@@ -99,6 +102,38 @@ describe('the list of group classes', () => {
     const yoga = await addClass('Yoga', 'yoga')
     const slot = await addSlot(yoga.id, 24, 3)
     await book(slot.id)
-    expect(renderToString(await ClinicsPage())).not.toMatch(/Private Booker|private@vitalis/)
+    expect(await page()).not.toMatch(/Private Booker|private@vitalis/)
+  })
+
+  // Requirement R5 (task 2): the Relaxation filter shows only the relaxing classes, and All classes shows every class again.
+  it('shows only the relaxing classes with the Relaxation filter, and every class again with All classes', async () => {
+    await addClass('Yoga', 'yoga', 'relaxation')
+    await addClass('Pilates', 'pilates', 'relaxation')
+    await addClass('HIIT', 'hiit', 'cardio')
+
+    const relax = await page({ category: 'relaxation' })
+    expect(relax).toContain('href="/clinics/yoga"')
+    expect(relax).toContain('href="/clinics/pilates"')
+    expect(relax).not.toContain('href="/clinics/hiit"')
+    expect(relax).toMatch(/aria-current="true"[^>]*>Relaxation/)
+
+    const all = await page()
+    for (const slug of ['yoga', 'pilates', 'hiit']) expect(all).toContain(`href="/clinics/${slug}"`)
+    expect(all).toMatch(/aria-current="true"[^>]*>All classes/)
+  })
+
+  it('shows every class when the address holds an unknown filter', async () => {
+    await addClass('Yoga', 'yoga', 'relaxation')
+    await addClass('HIIT', 'hiit', 'cardio')
+    const html = await page({ category: 'xyz' })
+    expect(html).toContain('href="/clinics/yoga"')
+    expect(html).toContain('href="/clinics/hiit"')
+  })
+
+  it('says so when no class is relaxing, with a link to all classes', async () => {
+    await addClass('HIIT', 'hiit', 'cardio')
+    const html = await page({ category: 'relaxation' })
+    expect(html).toContain('No relaxing classes right now.')
+    expect(html).toContain('Show all classes')
   })
 })
