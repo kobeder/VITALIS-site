@@ -5,7 +5,7 @@
 //
 // What to change for your own site: the panel's colour with `tone`; the sizes and colours come from
 // the tokens in globals.css.
-import Image from 'next/image'
+import { TitleImage } from './TitleImage'
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
@@ -46,7 +46,7 @@ export function PageTitle({ title, intro, tone = 'mint', image, imageAccent = 'c
             imageAccent === 'purple' ? 'offset-purple' : 'offset-coral',
           )}
         >
-          <Image src={image.src} alt={image.alt} fill sizes="(min-width: 768px) 24rem, 100vw" className="object-cover" />
+          <TitleImage src={image.src} alt={image.alt} />
         </div>
       )}
     </header>
