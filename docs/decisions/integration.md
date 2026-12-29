@@ -1,139 +1,56 @@
-# Decision: an integration
+# Decision: a map on the Contact page
+
+Written by: Emiel
 
 Whether the site connects to another service, and to which. Its reader comes later, with one
 question: can I change this, and what happens if I do?
 
-**How to fill in this file**
-
-- Write your own text in the lines and tables under each grey box.
-- Replace every TODO, and the hint after it, with your own text. A section that still holds a TODO
-  counts as not filled in.
-- Delete a line or a table row that you do not use.
-- The grey boxes are guidance. The course's checks do not read them, so you may keep them or delete
-  them. In the editor, a box is every line from the one that starts with `<table` to the line
-  `</td></tr></table>`: to delete a box, delete all of those lines.
-
 ## The question
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write in one sentence what had to be decided. Add the need of your users behind it,
-or the requirement it serves, and what forces a choice now.
-
-**Example:** Do we show a map of the way to the library, and from which service? Users who reserve
-a seat need to find the building (requirement R4).
-
-</td></tr></table>
-
-- **The question:** TODO: one sentence
-- **The need or requirement behind it:** TODO:
+- **The question:** Do we show a map of the way to VITALIS on the Contact page, and from which service?
+- **The need or requirement behind it:** R8: a user can find where VITALIS is, with its address as text that can be copied and its place on a map. Users need to know where to go before their first class.
 
 ## Options considered
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write at least two options, one row each: what the option would give, and what it
-would cost. No integration at all is an option too: it is the first row here. Choose your
-integration from the course's suggested list (Integration Patterns: APIs and Webhooks, Your
-integration project's candidates):
-- a chat window (tawk.to);
-- an e-mail service for confirmations (Resend);
-- a booking calendar (Cal.com);
-- a newsletter sign-up;
-- a map (OpenStreetMap).
-
-None of these has been tried with this starter, so check the one you choose yourself. The brief rules
-out payments, so the list has no payment provider. Add a row for each further option.
-
-**Example:** No integration: the address as text on the "Visit us" page. It costs nothing and sends
-no data to anyone, but a user must look up the way in another app.
-
-</td></tr></table>
-
 | Option | What it would give | What it would cost |
 | --- | --- | --- |
-| No integration | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| No integration: only the address as text | It works today, and no other company receives anything. All 5 people we asked (December 2026) type an address into their GPS. | Nothing. But a user cannot see on our site where the club is, so R8 is only half met. |
+| Only a link to OpenStreetMap | The map is one click away, and nothing is sent until the user clicks. | One line of code. But the user leaves our site to see the place. |
+| OpenStreetMap's map on the Contact page | The user sees the club and the streets around it, next to the address, and can zoom. | No money, no account and no key. OpenStreetMap receives data from every user who sees the map, and it does not promise that the map is always available. |
+| A confirmation e-mail after a booking (Resend) | The user keeps the class and the time in their mailbox. | An account and a secret key, and names and e-mail addresses that go to another company. It also breaks the promise on our booking form that no one will contact you. |
 
 ## The decision
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write the option you chose as one sentence. Once it is installed, add what you
-installed, where its settings are, and how you checked that it does what you expected: the grading
-list asks for it. Until then, write "Not installed yet" on those lines. In a team, name who took part
-in the decision. Working alone, delete that line.
-
-**Example:** We chose a map from OpenStreetMap on the "Visit us" page. Its code is in the page's
-file, with the library's place in it. We opened the page on the live site, on a phone and on a
-laptop: the map shows the marker on the library.
-
-</td></tr></table>
-
-- **We chose:** TODO:
-- **What we installed, and where its settings are:** TODO:
-- **How we checked that it does what we expected:** TODO:
-- **Who took part in the decision:** TODO:
+- **We chose:** OpenStreetMap's map on the Contact page, with a link under it that opens the same map on openstreetmap.org.
+- **What we installed, and where its settings are:** No package. The map is one `<iframe>` in `src/app/(site)/contact/page.tsx`. Its address holds the settings: `bbox` is the part of the map that is shown, and `marker` is the place of the pin (51.04089, 3.71753: Kortrijksesteenweg 98-100, 9000 Gent).
+- **How we checked that it does what we expected:** On 29 December 2026, before the merge, on a copy of the site on a laptop: the map loads, the pin stands on Kortrijksesteenweg near the Citadelpark, and the page does not scroll sideways at 360, 390 and 1100 pixels wide.
+- **Who took part in the decision:** Kobe and Emiel.
 
 ## Why
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Give each reason with its evidence: what you checked before you decided. Then say what
-that evidence cannot tell you. Two or three reasons are enough.
-
-**Example:** The map needs no account and no key: we read OpenStreetMap's page on embedding a map.
-The events coordinator told us that people phone the library to ask the way. Her answer cannot tell
-us how many users would look at a map.
-
-</td></tr></table>
-
-- **Why we chose it:** TODO: each reason with what you checked
-- **What this evidence cannot tell us:** TODO:
+- **Why we chose it:** It meets R8 with the least work: OpenStreetMap's own page on sharing a map gives the code to paste and asks for no account or key. It needs no names or e-mail addresses, unlike the confirmation e-mail. And the page still works without it, because the address stays as text above the map.
+- **What this evidence cannot tell us:** Whether users will look at the map. The 5 people we asked type the address into their GPS, so the text may help them more than the map. We have not watched anyone use the Contact page.
 
 ## Consequences
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write what you accepted with the choice, both the good and the bad. One line for each
-point below is enough.
-
-**Example:** OpenStreetMap receives each user's internet address when the map loads, and our
-privacy page says so. When the service is down, the page still shows the address as text.
-
-</td></tr></table>
-
-- **The accounts it needs, and its cost in money and in time:** TODO:
-- **Who maintains it:** TODO:
-- **What we give up:** TODO:
-- **How we could leave the service later:** TODO:
-- **The personal data that leaves our site, and whether it needs a cookie banner:** TODO:
-- **What happens to our site when the service is down:** TODO:
+- **The accounts it needs, and its cost in money and in time:** No account and no money. It took less than an hour to add.
+- **Who maintains it:** Releases and repository. When the club moves, the address changes in `/admin` under Site facts, but the pin does not follow: a developer must also change the numbers in the page's file.
+- **What we give up:** Directions and opening hours on the map, which some other map services show. We also cannot choose how the map looks.
+- **How we could leave the service later:** Delete the `<iframe>` and the link under it in a pull request, and take OpenStreetMap out of the Privacy page. Nothing is stored there that we would lose.
+- **The personal data that leaves our site, and whether it needs a cookie banner:** When the map loads, OpenStreetMap receives the user's internet (IP) address, the browser and device type, and the page the user came from. It loads only when the user comes near it on the Contact page. The map's answer holds one technical cookie that lasts an hour and is marked for use on openstreetmap.org itself. We set no cookies for the map, so we show no cookie banner; we are not lawyers, so a real club should have this checked. The Privacy page must name OpenStreetMap.
+- **What happens to our site when the service is down:** The map's frame stays empty. The address above it still shows, and the rest of the site, with the booking, does not use the map.
 
 ## Facts read on
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** List each provider's page you read, with its link and the date you read it. Plans and
-limits change, so the date tells the next reader how old the facts are. Add a row for each page.
-
-**Example:** OpenStreetMap's page on embedding a map, with its link, read on 20 April 2026.
-
-</td></tr></table>
-
 | Page | Its link | Read on |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: date |
+| OpenStreetMap wiki, sharing and embedding a map | https://wiki.openstreetmap.org/wiki/Export | 29 December 2026 |
+| Tile usage policy: free within limits, no guarantee that it is available | https://operations.osmfoundation.org/policies/tiles/ | 29 December 2026 |
+| Privacy policy of the OpenStreetMap Foundation | https://osmfoundation.org/wiki/Privacy_Policy | 29 December 2026 |
+| Copyright and licence: the credit on the map must stay visible | https://www.openstreetmap.org/copyright | 29 December 2026 |
+
+We did not read Resend's pages, because the promise on our booking form already ruled it out.
 
 ## Review when
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Name the event that should make someone look at this decision again. One line is
-enough.
-
-**Example:** We review it when the library moves, or when the map stops loading on the live site.
-
-</td></tr></table>
-
-TODO: when to review it.
+We review it when VITALIS moves, when the map stops loading on the live site, or when users ask for directions.
