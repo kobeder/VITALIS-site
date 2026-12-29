@@ -1,7 +1,7 @@
 // The Contact page. This folder wins over [slug] for /contact, so this file shows it.
 // It is the Contact record from the Pages collection, shown like every plain page, plus the e-mail
 // address and the place from the Site facts global: both are kept once, in /admin, and change here
-// (and on the workshop pages) the moment an editor saves them.
+// (and on the workshop pages) the moment an editor saves them. Below them is a map.
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
@@ -38,6 +38,19 @@ export default async function ContactPage() {
           <dd className="min-w-0 [overflow-wrap:anywhere]">{facts.place}</dd>
         </dl>
       )}
+      {/* The map (requirement R8): OpenStreetMap's own embed, from openstreetmap.org (Share, then HTML).
+          The title says what the frame shows; the link below opens the same map for people who cannot
+          use the frame. The marker does not follow the address in Site facts: when the club moves,
+          change the numbers here too (docs/decisions/integration.md). */}
+      <iframe
+        title="Map: VITALIS, Kortrijksesteenweg 100, 9000 Gent"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=3.7125%2C51.0384%2C3.7225%2C51.0434&layer=mapnik&marker=51.04089%2C3.71753"
+        loading="lazy"
+        className="mt-6 h-80 w-full max-w-(--container-reading) rounded-frame border border-line"
+      />
+      <p className="mt-2">
+        <a href="https://www.openstreetmap.org/?mlat=51.04089&mlon=3.71753#map=17/51.04089/3.71753">Open the map on OpenStreetMap</a>
+      </p>
     </PlainPage>
   )
 }

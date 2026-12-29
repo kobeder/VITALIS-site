@@ -1,132 +1,52 @@
 # Decision: analytics
 
+Written by: Emiel
+
 Whether the site measures how it is used, and with which tool. Its reader comes later, with one
-question: can I change this, and what happens if I do? The starter's
-analytics are off until `NEXT_PUBLIC_ANALYTICS` names a tool; see `src/lib/analytics.ts`.
-
-**How to fill in this file**
-
-- Write your own text in the lines and tables under each grey box.
-- Replace every TODO, and the hint after it, with your own text. A section that still holds a TODO
-  counts as not filled in.
-- Delete a line or a table row that you do not use.
-- The grey boxes are guidance. The course's checks do not read them, so you may keep them or delete
-  them. In the editor, a box is every line from the one that starts with `<table` to the line
-  `</td></tr></table>`: to delete a box, delete all of those lines.
+question: can I change this, and what happens if I do?
 
 ## The question
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write in one sentence what had to be decided. Add the need or the requirement behind
-it, and what you want the numbers to tell you.
-
-**Example:** Do we measure how the site is used, and with which tool? The library wants to know how
-many people who open an event's page go on to reserve a seat (requirement R1).
-
-</td></tr></table>
-
-- **The question:** TODO: one sentence
-- **The need or requirement behind it:** TODO:
+- **The question:** Do we measure which pages and classes are visited, and with which tool?
+- **The need or requirement behind it:** R9: VITALIS can see which pages and classes are visited most, to plan more of the popular ones. We also want to see whether the Relaxation filter is used (Task 2).
 
 ## Options considered
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write at least two options, one row each: what the option would give, and what it
-would cost. One of them is the simplest thing, which is the first row here. The other usual options
-for analytics are Vercel Web Analytics, which the starter can switch on, and Matomo, only if someone
-already hosts it for you. Add a row for each further option.
-
-**Example:** No analytics: it costs nothing and collects nothing, but we cannot see whether anyone
-opens an event's page.
-
-</td></tr></table>
-
 | Option | What it would give | What it would cost |
 | --- | --- | --- |
-| No analytics | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| No analytics | Nothing is collected about users. The bookings in `/admin` already show which classes are booked. | No money. But we cannot see which classes people look at and do not book, so R9 is not met. |
+| Vercel Web Analytics | Page views for each address, so for each class, without cookies from other companies. The code is already in our site. | Free up to 50,000 events a month on our Hobby plan. We see only the last month, and only page views. |
+| Matomo | More reports, and we decide how long the data is kept when we host it ourselves. | Matomo Cloud is a paid plan after a free trial. The free version needs a server of our own that someone keeps up to date. |
 
 ## The decision
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write the option you chose as one sentence. Once it is installed, add what you
-installed, where its settings are, and how you checked that it does what you expected: the grading
-list asks for it. Until then, write "Not installed yet" on those lines. In a team, name who took part
-in the decision. Working alone, delete that line.
-
-**Example:** We chose Vercel Web Analytics. It is switched on with `NEXT_PUBLIC_ANALYTICS=vercel` in
-Vercel's settings and with **Enable** on the project's Analytics tab. We opened the live site with
-the browser's Network tab open, and saw the request named `view` that records a page view.
-
-</td></tr></table>
-
-- **We chose:** TODO:
-- **What we installed, and where its settings are:** TODO:
-- **How we checked that it does what we expected:** TODO:
-- **Who took part in the decision:** TODO:
+- **We chose:** Vercel Web Analytics.
+- **What we installed, and where its settings are:** Not installed yet. The package `@vercel/analytics` and its code are in the site (`src/app/(site)/layout.tsx` and `src/lib/analytics.ts`), but they are switched off. Two switches turn it on, both in the owner's Vercel project: the setting `NEXT_PUBLIC_ANALYTICS` with the value `vercel` for Production, followed by a new deployment, and **Enable** on the Analytics tab.
+- **How we checked that it does what we expected:** Not installed yet. On 29 December 2026 the live site loaded no analytics script.
+- **Who took part in the decision:** Kobe and Emiel.
 
 ## Why
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Give each reason with its evidence: what you checked before you decided. Then say what
-that evidence cannot tell you. Two or three reasons are enough.
-
-**Example:** It needs no second account, because the site already runs on Vercel. We read Vercel's
-pricing page: the free plan includes page views. That page cannot tell us whether page views alone
-will answer our question.
-
-</td></tr></table>
-
-- **Why we chose it:** TODO: each reason with what you checked
-- **What this evidence cannot tell us:** TODO:
+- **Why we chose it:** It needs no second account, because our site already runs on Vercel. Its free plan includes 50,000 events a month, far more than a course project needs. Every class has its own address, so page views alone show which classes are looked at most, which is what R9 asks. The brief allows free plans only, which rules out Matomo Cloud, and our team has no server for the free Matomo.
+- **What this evidence cannot tell us:** Why someone leaves a class without booking. Page views count visits, not reasons; for that we must watch users, as in our test report. Users with an ad blocker may not be counted.
 
 ## Consequences
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write what you accepted with the choice, both the good and the bad. One line for each
-point below is enough.
-
-**Example:** On the free plan we see page views only, so we cannot count saved reservations. To
-leave the tool, we remove the setting and switch Analytics off in Vercel.
-
-</td></tr></table>
-
-- **Its cost in money and in time:** TODO:
-- **Who maintains it:** TODO:
-- **What we give up:** TODO: what you cannot learn, and what the free plan leaves out
-- **How we could leave the tool later:** TODO:
-- **The data it collects about our users, and whether it needs a cookie banner:** TODO:
+- **Its cost in money and in time:** No money. Switching it on takes a few minutes, and reading the numbers a few minutes a month. Above 50,000 events, Vercel stops counting for a while; it does not send a bill on the Hobby plan.
+- **Who maintains it:** Releases and repository switches it on and keeps it running. Only Kobe can open the numbers, because the Vercel project is in Kobe's account.
+- **What we give up:** On the free plan we see only one month back, and our two own events (`filter_used` and `booking_saved`) are not recorded. The number of bookings is in `/admin`. A filtered list has its own address (`/clinics?category=relaxation`), but Vercel filters the part after the question mark, so once it is on we must check that the filter shows in the numbers.
+- **How we could leave the tool later:** Remove the setting `NEXT_PUBLIC_ANALYTICS`, deploy again, and switch Analytics off in Vercel. The site itself does not change. The old numbers stay behind in Vercel.
+- **The data it collects about our users, and whether it needs a cookie banner:** For each page view: the time, the page's address, the page the user came from, the country, region and city, and the type of device and browser. Vercel says that it uses no third-party cookies, that it recognises a visit by a code made from the request, and that it throws this code away after 24 hours. So we show no cookie banner; we are not lawyers, so a real club should have this checked. The address of our confirmation page holds a booking number, which may be recorded with the address; it never holds a name or an e-mail address. The Privacy page must name Vercel Web Analytics.
 
 ## Facts read on
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** List each provider's page you read, with its link and the date you read it. Plans and
-limits change, so the date tells the next reader how old the facts are. Add a row for each page.
-
-**Example:** Vercel's pricing page for Web Analytics, with its link, read on 20 April 2026.
-
-</td></tr></table>
-
 | Page | Its link | Read on |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: date |
+| Vercel Web Analytics, pricing and limits | https://vercel.com/docs/analytics/limits-and-pricing | 29 December 2026 |
+| Vercel Web Analytics, privacy | https://vercel.com/docs/analytics/privacy-policy | 29 December 2026 |
+| Vercel Web Analytics, how to switch it on and check it | https://vercel.com/docs/analytics/quickstart | 29 December 2026 |
+| Matomo, pricing | https://matomo.org/pricing/ | 29 December 2026 |
 
 ## Review when
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Name the event that should make someone look at this decision again. One line is
-enough.
-
-**Example:** We review it when the library asks how many reservations come from each event's page,
-because the free plan cannot answer that.
-
-</td></tr></table>
-
-TODO: when to review it.
+We review it when VITALIS wants to compare more than one month, or wants to know how many visits to a class end in a booking, because the free plan cannot answer that.
